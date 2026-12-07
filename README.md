@@ -20,6 +20,6 @@
 
 1. Направити јавни репозиторијум и у корен ставити `index.html`, фасциклу `assets` и `.nojekyll`.
 2. Settings → Pages → Source: Deploy from a branch, грана `main`, фасцикла `/ (root)`.
-3. Сајт је после минут-два доступан на `https://andjela-aleksandric.github.io/ugcd-ib/`.
+3. Сајт је после минут-два доступан на `https://andjela-aleksandric.github.io/ugcd-iba/`.
 
 Анђела Александрић, Факултет организационих наука
