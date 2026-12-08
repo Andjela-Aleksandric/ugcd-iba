@@ -4,185 +4,199 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UGCD operatori u IBA</title>
-<meta name="description" content="Interaktivni pregled rezultata: koji operatori graded logike mogu da budu generalizovani proizvod u interpolativnoj Bulovoj algebri.">
+<meta name="description" content="Interaktivni pregled rezultata: operatori gradirane logike kao generalizovani proizvod u interpolativnoj Bulovoj algebri.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <style>
-:root{color-scheme:light;--bg:#fff;--ink:#14201c;--mute:#5b6a64;--line:#e2e8e4;--soft:#f4f8f5;--deep:#00463c;--mid:#2f7d68;--lime:#d9f0b0;--limeink:#3f6b12;--bad:#e5533d;--badbg:#fde7e2;--okbg:#e2f3e8;--ok:#1d7a4c;--side:272px}
+:root{color-scheme:light;--bg:#fff;--ink:#14201c;--mute:#5b6a64;--line:#e2e8e4;--soft:#f4f8f5;--deep:#00463c;--mid:#2f7d68;--lime:#d9f0b0;--limeink:#3f6b12;--bad:#e5533d;--badbg:#fde7e2;--okbg:#e2f3e8;--ok:#1d7a4c;--side:268px;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
-h1{font-size:clamp(32px,4.4vw,54px)}h2{font-size:clamp(27px,3.2vw,40px)}h3{font-size:19px}
-p{max-width:68ch;margin:0 0 .9em}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.12;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(30px,4vw,48px)}h2{font-size:clamp(26px,3vw,38px)}h3{font-size:19px}
+p{margin:0 0 .9em;overflow-wrap:break-word}
 a{color:var(--deep)}
+.katex{font-size:1.04em}.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.6em 0}
 .fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-weight:600;color:var(--mute);font-size:14px}
+table tr{transition:background .2s}table tr:hover td{background:var(--soft)}table tr:hover td.y{background:#cdebd8}table tr:hover td.x{background:#fbd5cc}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .y{background:var(--okbg);color:var(--ok);font-weight:700;text-align:center}.x{background:var(--badbg);color:var(--bad);font-weight:700;text-align:center}
-.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 1px 2px rgba(0,40,30,.04),0 8px 24px -12px rgba(0,40,30,.12)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 1px 2px rgba(0,40,30,.04),0 8px 24px -14px rgba(0,40,30,.14);transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s}
+.card.lift:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(0,40,30,.05),0 18px 34px -16px rgba(0,40,30,.25);border-color:#c9d8cf}
 .soft{background:var(--soft);border-color:transparent;box-shadow:none}
-.grid2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,36px);align-items:start}
+.grid2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,34px);align-items:start}
 label{display:block;font-size:14px;color:var(--mute);margin:12px 0 2px}
-input[type=range]{width:100%;height:30px;accent-color:var(--deep)}
-select{max-width:100%}select,button{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px;cursor:pointer;transition:background .2s,border-color .2s,transform .15s}
-button:hover{border-color:var(--mid)}button:active{transform:scale(.97)}
+input[type=range]{width:100%;height:30px;accent-color:var(--deep);cursor:pointer}
+select{max-width:100%}select,button{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .15s,box-shadow .2s}
+button:hover,select:hover{border-color:var(--mid);box-shadow:0 4px 12px -6px rgba(0,70,60,.35)}button:active{transform:scale(.97)}
 :focus-visible{outline:3px solid var(--bad);outline-offset:2px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:36px;padding:4px 11px;font-size:14px;border-radius:99px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:36px;padding:4px 12px;font-size:14px;border-radius:99px}
+.chips button:hover{background:var(--okbg)}
 .chips button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
-.big{font:700 clamp(30px,4vw,44px)/1 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.big{font:700 clamp(28px,3.6vw,40px)/1 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
 .note{font-size:14px;color:var(--mute)}
-.rows .r{display:grid;grid-template-columns:8em minmax(0,1fr) 4.5em;gap:8px;align-items:center;margin:6px 0;font-size:15px}
-.rows .t{position:relative;height:22px;background:var(--soft);border-radius:6px}
+.rows .r{display:grid;grid-template-columns:minmax(6em,9em) minmax(0,1fr) 4.2em;gap:8px;align-items:center;margin:4px 0;font-size:15px;padding:2px 4px;border-radius:6px;transition:background .2s}
+.rows .r:hover{background:var(--soft)}
+.rows .t{position:relative;height:20px;background:var(--soft);border-radius:6px}
 .rows .z{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
-.rows .b{position:absolute;top:3px;bottom:3px;border-radius:4px;transition:left .35s,width .35s,background .3s}
+.rows .b{position:absolute;top:3px;bottom:3px;border-radius:4px;transition:left .35s var(--ease),width .35s var(--ease),background .3s}
 .rows .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .verdict{padding:11px 13px;border-radius:10px;font-weight:600;margin-top:12px;transition:background .3s,color .3s}
 .verdict.ok{background:var(--okbg);color:var(--ok)}.verdict.bad{background:var(--badbg);color:var(--bad)}
-.heat{position:relative;aspect-ratio:1/1;max-width:400px}.heat canvas{width:100%;height:100%;border-radius:10px;image-rendering:pixelated}
+.heat{position:relative;aspect-ratio:1/1;max-width:380px;width:100%;margin:0 auto}.heat canvas{width:100%;height:100%;border-radius:10px;image-rendering:pixelated;cursor:crosshair;transition:box-shadow .25s}.heat canvas:hover{box-shadow:0 0 0 3px var(--lime)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;padding:6px 9px;border-radius:7px;white-space:nowrap;opacity:0;transition:opacity .15s;z-index:5}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <style>
-.top{position:fixed;inset:0 0 auto 0;height:4px;background:var(--soft);z-index:30}.top i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--deep),var(--mid));transition:width .5s}
-.side{position:fixed;top:0;left:0;bottom:0;width:var(--side);border-right:1px solid var(--line);background:var(--bg);padding:26px 18px 18px;overflow-y:auto;z-index:20;transition:transform .35s}
-.brand{font:700 20px/1.15 "Inter Tight",sans-serif;color:var(--deep);margin-bottom:4px}.brand span{display:block;font:400 13px Inter,sans-serif;color:var(--mute);margin-top:4px}
-.part{margin-top:20px;font-size:13px;color:var(--mute);font-weight:600}
-.side a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);font-size:15px;padding:7px 10px;border-radius:8px;margin:2px 0;transition:background .2s,color .2s}
-.side a::before{content:"";width:8px;height:8px;border-radius:50%;border:2px solid var(--line);flex:none;transition:all .25s}
-.side a:hover{background:var(--soft)}
-.side a.done::before{background:var(--mid);border-color:var(--mid)}
-.side a[aria-current=page]{background:var(--deep);color:#fff}.side a[aria-current=page]::before{background:var(--lime);border-color:var(--lime)}
+.top{position:fixed;inset:0 0 auto 0;height:4px;background:var(--soft);z-index:30}.top i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--deep),var(--mid));transition:width .5s var(--ease)}
+.side{position:fixed;top:0;left:0;bottom:0;width:var(--side);border-right:1px solid var(--line);background:var(--bg);padding:26px 16px 18px;overflow-y:auto;z-index:20;transition:transform .35s var(--ease)}
+.brand{display:block;text-decoration:none;font:700 20px/1.15 "Inter Tight",sans-serif;color:var(--deep);margin:0 8px 6px}.brand span{display:block;font:400 13px Inter,sans-serif;color:var(--mute);margin-top:4px}
+.part{margin:18px 8px 4px;font-size:13px;color:var(--mute);font-weight:600}
+#toc a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);font-size:15px;padding:7px 10px;border-radius:8px;margin:1px 0;transition:background .2s,color .2s,padding .2s}
+#toc a::before{content:"";width:8px;height:8px;border-radius:50%;border:2px solid #cdd8d2;flex:none;transition:all .25s}
+#toc a:hover{background:var(--soft);padding-left:14px}
+#toc a.done::before{background:var(--mid);border-color:var(--mid)}
+#toc a[aria-current=page]{background:var(--deep);color:#fff}#toc a[aria-current=page]::before{background:var(--lime);border-color:var(--lime)}
 .mbar{display:none}
-main{margin-left:var(--side);min-height:100vh;display:flex;flex-direction:column}
-.pg{padding:clamp(34px,5vw,70px) clamp(18px,4.5vw,64px) 30px;max-width:1240px;width:100%;flex:1}
+main{margin-left:var(--side);min-height:100vh;display:flex;flex-direction:column;align-items:center}
+.pg{padding:clamp(34px,5vw,64px) clamp(18px,4vw,56px) 24px;max-width:1160px;width:100%;flex:1}
 .pg[hidden]{display:none}
-.pg>*{opacity:0;transform:translateY(18px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.pg>*{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
 .pg.in>*{opacity:1;transform:none}
-.pg.in>*:nth-child(2){transition-delay:.07s}.pg.in>*:nth-child(3){transition-delay:.14s}.pg.in>*:nth-child(4){transition-delay:.21s}.pg.in>*:nth-child(n+5){transition-delay:.28s}
-.eye{font-size:14px;font-weight:600;color:var(--mid);margin-bottom:10px;display:flex;gap:8px;align-items:center}.eye b{background:var(--lime);color:var(--limeink);border-radius:99px;padding:2px 10px;font-size:13px}
-.lead{font-size:18px;color:#33433d;max-width:66ch}
-.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:20px clamp(18px,4.5vw,64px) 34px;max-width:1240px;border-top:1px solid var(--line);margin-top:20px}
+.pg.in>*:nth-child(2){transition-delay:.08s}.pg.in>*:nth-child(3){transition-delay:.16s}.pg.in>*:nth-child(n+4){transition-delay:.24s}
+.hd{text-align:center;max-width:820px;margin:0 auto 30px}
+.hd .lead{margin:0 auto}
+.eye{font-size:14px;font-weight:600;color:var(--mid);margin-bottom:12px;display:inline-flex;gap:8px;align-items:center}.eye b{background:var(--lime);color:var(--limeink);border-radius:99px;padding:2px 10px;font-size:13px}
+.lead{font-size:17.5px;color:#33433d;max-width:70ch}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:20px clamp(18px,4vw,56px) 34px;max-width:1160px;width:100%;border-top:1px solid var(--line);margin-top:20px}
 .pager button{text-align:left;padding:12px 16px;min-height:64px}.pager button span{display:block;font-size:13px;color:var(--mute)}.pager button b{font-weight:600}
-.pager .nx{text-align:right;background:var(--deep);color:#fff;border-color:var(--deep)}.pager .nx span{color:#cfe3da}
+.pager .nx{text-align:right;background:var(--deep);color:#fff;border-color:var(--deep)}.pager .nx span{color:#cfe3da}.pager .nx:hover{background:#0a5c4e}
 .pager button[disabled]{visibility:hidden}
-.keys{font-size:13px;color:var(--mute);margin-top:22px}
 @media (max-width:900px){
  .side{transform:translateX(-102%);box-shadow:0 0 40px rgba(0,0,0,.15)}.side.open{transform:none}
  main{margin-left:0}
- .mbar{display:flex;position:sticky;top:4px;z-index:15;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 16px;align-items:center;gap:10px}
+ .mbar{display:flex;position:sticky;top:4px;z-index:15;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 16px;align-items:center;gap:10px;width:100%}
  .mbar b{font-size:15px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .grid2{grid-template-columns:minmax(0,1fr)}
 }
 </style>
 <div class="top" aria-hidden="true"><i id="prog"></i></div>
 <nav class="side" id="side" aria-label="Sadržaj">
- <div class="brand">UGCD u IBA<span>Anđela Aleksandrić · FON</span></div>
+ <a class="brand" href="#pregled">UGCD u IBA<span>Pregled rezultata</span></a>
  <div id="toc"></div>
- <p class="keys">Strelice ← i → menjaju sekciju.</p>
 </nav>
 <main>
 <div class="mbar"><button id="menu" aria-expanded="false" aria-controls="side">Sadržaj</button><b id="mtitle"></b></div>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
-.sq{aspect-ratio:1/1;max-width:430px;width:100%;justify-self:center}
-.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:12px;margin:26px 0}
-.kpi div{border-left:3px solid var(--lime);padding:4px 0 4px 12px}.kpi b{display:block;font:700 30px/1.1 "Inter Tight",sans-serif;color:var(--deep)}.kpi span{font-size:14px;color:var(--mute)}
-.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(13.5em,1fr));gap:12px}
-.map button{text-align:left;padding:16px;border-radius:14px;min-height:120px;display:flex;flex-direction:column;gap:6px;background:var(--soft);border-color:transparent}
-.map button:hover{background:var(--okbg);transform:translateY(-2px)}
-.map b{font:600 17px "Inter Tight",sans-serif}.map span{font-size:14px;color:var(--mute)}
-@media (max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 34px}
+.three h3{font-size:16px;color:var(--mid);margin-bottom:8px}.three p{margin:0;font-size:15.5px}
+.sec-t{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin:0 0 14px}
+.sec-t h3{margin:0;font-size:21px}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:36px}
+.res button{display:grid;grid-template-columns:2.2em 8.6em minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;padding:14px 16px;border-radius:14px;background:var(--bg);min-height:88px}
+.res button:hover{background:var(--soft);transform:translateY(-2px)}
+.res .k{display:grid;place-items:center;width:2.2em;height:2.2em;border-radius:50%;background:var(--okbg);color:var(--deep);font-weight:700;font-size:14px;transition:background .25s,color .25s}
+.res button:hover .k{background:var(--deep);color:#fff}
+.res .f{font:700 21px/1.15 "Inter Tight",sans-serif;color:var(--deep)}
+.res .s{font-size:15px;line-height:1.45}
+.res .g{color:var(--mid);font-size:20px;transition:transform .25s}.res button:hover .g{transform:translateX(4px)}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.flow button{text-align:left;padding:16px 14px;border-radius:14px;background:var(--soft);border-color:transparent;display:flex;flex-direction:column;gap:6px;min-height:150px}
+.flow button:hover{background:var(--okbg);transform:translateY(-3px)}
+.flow b{font:600 16px/1.2 "Inter Tight",sans-serif}.flow span{font-size:13.5px;color:var(--mute);line-height:1.45}
+.flow i{font-style:normal;font-size:13px;font-weight:600;color:var(--mid);margin-top:auto}
+@media (max-width:1100px){.res{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:repeat(auto-fit,minmax(12em,1fr))}}
+@media (max-width:700px){.three{grid-template-columns:minmax(0,1fr)}.res button{grid-template-columns:2.2em minmax(0,1fr) auto;row-gap:4px}.res .f,.res .s{grid-column:2}.res .g{grid-row:1/3;grid-column:3}.res .k{grid-row:1/3}}
 </style>
 <section class="pg" id="pregled" data-t="Pregled" data-p="Početak">
- <div class="hero">
-  <div>
-   <div class="eye">Pregled istraživanja <b>IBA i graded logika</b></div>
-   <h1>Od 17 UGCD operatora, generalizovani proizvod u IBA mogu da budu samo minimum i proizvod</h1>
-   <p class="lead">Niska hiperkonjunkcija između njih gubi samo asocijativnost. Ako se presek više atributa zadaje direktno, ona postaje dopustiv presek na celom pojasu od minimuma do proizvoda.</p>
-  </div>
-  <svg class="sq" id="heroSq" viewBox="0 0 400 400" role="img" aria-label="Jedinični kvadrat podeljen na četiri atoma"></svg>
+ <header class="hd">
+  <div class="eye">Pregled</div>
+  <h1>Operatori gradirane logike kao generalizovani proizvod u interpolativnoj Bulovoj algebri</h1>
+  <p class="lead">Ispituje se koji od 17 operatora uniformne gradirane konjunkcije i disjunkcije (UGCD) ispunjavaju uslove generalizovanog proizvoda (GP) u IBA, koji se mogu tačno predstaviti pseudologičkom agregacijom i koja parametarska t-norma najbolje aproksimira nisku hiperkonjunkciju.</p>
+ </header>
+ <div class="three">
+  <div class="card lift"><h3>Istraživačko pitanje</h3><p>Koji UGCD operatori (Dujmović, 2025) ispunjavaju pet uslova GP (Milošević, 2017), i pod kojim uslovima se GP može izabrati iz gradirane logike?</p></div>
+  <div class="card lift"><h3>Pristup</h3><p>Dokaz ili kontraprimer za svaki operator i uslov, analiza pseudologičke agregacije, numeričko poređenje osam familija t-normi i test na skupu <i>Wine</i>.</p></div>
+  <div class="card lift"><h3>Zaključak</h3><p>Svih pet uslova ispunjavaju samo minimum i proizvod. Niska hiperkonjunkcija je dopustiv GP na celom intervalu između njih ako se odustane od asocijativnosti.</p></div>
  </div>
- <div class="kpi">
-  <div><b>2 / 17</b><span>ispunjavaju svih pet uslova</span></div>
-  <div><b>3 / 17</b><span>daju nenegativne atome</span></div>
-  <div><b>1 ≤ α ≤ 5/4</b><span>jedini dopustiv pojas</span></div>
-  <div><b>7 / 17</b><span>tačno iz pseudo-logičke agregacije</span></div>
-  <div><b>λ = 1 − ρ</b><span>težina iz Spearmanove korelacije</span></div>
- </div>
- <h3>Kako je pregled organizovan</h3>
- <div class="map" id="map"></div>
+ <div class="sec-t"><h3>Ključni rezultati</h3><span class="note">Izaberite rezultat za detalje</span></div>
+ <div class="res" id="res"></div>
+ <div class="sec-t"><h3>Struktura pregleda</h3><span class="note">Pet celina, 14 sekcija</span></div>
+ <div class="flow" id="map"></div>
 </section>
 
 <section class="pg" id="pitanje" data-t="Polazno pitanje" data-p="Uvod" hidden>
- <div class="eye">Uvod <b>1 od 3</b></div>
- <h2>Može li operator graded logike da zameni generalizovani proizvod?</h2>
- <p class="lead">IBA računa logički izraz u dva koraka. Graded logika nudi kontinuum operatora. Pitanje je da li se ta dva sveta mogu spojiti.</p>
- <style>.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:14px;margin:22px 0}.steps .card b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--deep);color:#fff;font-size:14px;margin-bottom:8px}.cond{display:grid;gap:8px}.cond button{display:grid;grid-template-columns:3em 1fr;text-align:left;gap:10px;align-items:center;padding:10px 12px}.cond button[aria-pressed=true]{border-color:var(--deep);background:var(--okbg)}</style>
+ <header class="hd"><div class="eye">Uvod <b>1 od 3</b></div>
+ <h2>Može li operator gradirane logike da bude generalizovani proizvod?</h2>
+ <p class="lead">U IBA se logički izraz najpre svodi na generalizovani Bulov polinom, a zatim se računa pomoću jedne operacije, generalizovanog proizvoda (Milošević, 2017). Gradirana logika (GL) nudi kontinuum operatora uređenih po konjunktivnosti (Dujmović, 2025).</p></header>
+ <style>.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 30px}.steps b.n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--deep);color:#fff;font-size:14px;margin-bottom:10px}.cond{display:grid;gap:8px}.cond button{display:grid;grid-template-columns:3em 1fr;text-align:left;gap:10px;align-items:center;padding:10px 12px}.cond button[aria-pressed=true]{border-color:var(--deep);background:var(--okbg)}@media(max-width:800px){.steps{grid-template-columns:minmax(0,1fr)}}</style>
  <div class="steps">
-  <div class="card"><b>1</b><h3>Strukturni nivo</h3><p class="note">Izraz se pretvara u generalizovani Bulov polinom. Važe svi zakoni Bulove algebre, i isključenje trećeg i neprotivrečnost.</p></div>
-  <div class="card"><b>2</b><h3>Vrednosni nivo</h3><p class="note">Ubacuju se vrednosti iz [0, 1]. Jedina potrebna operacija je generalizovani proizvod \(\otimes\) (Milošević, 2017).</p></div>
-  <div class="card"><b>3</b><h3>Kandidati iz GL</h3><p class="note">UGCD familija ima 17 operatora poređanih po konjunktivnosti \(\alpha\) od −1 do 2 (Dujmović, 2025).</p></div>
+  <div class="card lift"><b class="n">1</b><h3>Strukturni nivo</h3><p class="note" style="margin:0">Izraz se svodi na generalizovani Bulov polinom. Na ovom nivou važe svi zakoni Bulove algebre.</p></div>
+  <div class="card lift"><b class="n">2</b><h3>Vrednosni nivo</h3><p class="note" style="margin:0">Vrednosti atributa iz [0, 1] uvrštavaju se u polinom. Jedina potrebna operacija je GP \(\otimes\).</p></div>
+  <div class="card lift"><b class="n">3</b><h3>Kandidati iz GL</h3><p class="note" style="margin:0">UGCD familija obuhvata 17 operatora sa konjunktivnošću \(\alpha\) od −1 do 2.</p></div>
  </div>
  <div class="grid2">
-  <div><h3>Pet uslova za generalizovani proizvod</h3><p class="note">Kliknite uslov za objašnjenje.</p><div class="cond" id="cond"></div></div>
+  <div><h3>Uslovi generalizovanog proizvoda</h3><p class="note">Definicija 25 (Milošević, 2017). Izaberite uslov.</p><div class="cond" id="cond"></div></div>
   <div class="card soft" id="condD" aria-live="polite"></div>
  </div>
 </section>
 
 <section class="pg" id="atomi" data-t="Atomi" data-p="Uvod" hidden>
- <div class="eye">Uvod <b>2 od 3</b></div>
- <h2>Atomi dele jedinični kvadrat, i nijedan deo ne sme biti negativan</h2>
- <p class="lead">Za dva atributa postoje četiri osnovne kombinacije: oba važe, važi samo prvi, samo drugi, nijedan. Presek \(q\) određuje sve četiri mase.</p>
+ <header class="hd"><div class="eye">Uvod <b>2 od 3</b></div>
+ <h2>Atomi dele jedinični kvadrat na četiri mase čiji je zbir jedan</h2>
+ <p class="lead">Za atribute A i B sa vrednostima \(x\) i \(y\) i presekom \(q=x\otimes y\), mase atoma su \(p_{11}=q\), \(p_{10}=x-q\), \(p_{01}=y-q\) i \(p_{00}=1-x-y+q\).</p></header>
  <div class="grid2">
   <div class="card">
    <label for="mx">x = <b id="mxv"></b></label><input id="mx" type="range" min="0.05" max="0.95" step="0.01" value="0.6">
    <label for="my">y = <b id="myv"></b></label><input id="my" type="range" min="0.05" max="0.95" step="0.01" value="0.7">
    <label for="mq">presek q = <b id="mqv"></b></label><input id="mq" type="range" min="0" max="1" step="0.005" value="0.42">
-   <div class="chips" style="margin-top:8px"><button data-k="W">Lukašijevič W</button><button data-k="P">proizvod</button><button data-k="M">minimum M</button></div>
-   <p style="margin-top:14px">\[p_{11}=q,\ \ p_{10}=x-q,\ \ p_{01}=y-q,\ \ p_{00}=1-x-y+q\]</p>
-   <p class="note">Sve četiri mase su nenegativne tačno kada je \(\max(0,x+y-1)\le q\le\min(x,y)\). Pomerite q van tog intervala.</p>
+   <div class="chips" id="mqc" style="margin-top:8px"><button data-k="W">Lukašijevičeva t-norma</button><button data-k="P">proizvod</button><button data-k="M">minimum</button></div>
+   <p class="note" style="margin-top:14px">Mase su nenegativne ako i samo ako je \(\max(0,x+y-1)\le q\le\min(x,y)\). Pomerite q izvan ovog intervala.</p>
   </div>
   <div>
-   <svg id="mosaic" viewBox="0 0 400 400" style="width:100%;max-width:420px;display:block" role="img" aria-label="Mozaik četiri atoma"></svg>
+   <svg id="mosaic" viewBox="0 0 400 400" style="width:100%;max-width:400px;display:block;margin:0 auto" role="img" aria-label="Mozaik četiri atoma"></svg>
    <div class="verdict" id="mver"></div>
   </div>
  </div>
 </section>
 
-<section class="pg" id="uslov" data-t="Ključni interval" data-p="Uvod" hidden>
- <div class="eye">Uvod <b>3 od 3</b></div>
- <h2>Uslov t5 se svodi na jedan interval, i on povlači neutralnost jedinice</h2>
- <p class="lead">Četiri nejednakosti postaju jedna: presek mora da leži između Lukašijevičeve t-norme i minimuma.</p>
- <p>\[\max(0,\,x+y-1)\;\le\;T(x,y)\;\le\;\min(x,y)\]</p>
+<section class="pg" id="uslov" data-t="Uslov nenegativnosti" data-p="Uvod" hidden>
+ <header class="hd"><div class="eye">Uvod <b>3 od 3</b></div>
+ <h2>Uslov t5 svodi se na interval između Lukašijevičeve t-norme i minimuma</h2>
+ <p class="lead">Četiri nejednakosti iz t5 ekvivalentne su jednoj dvostranoj nejednakosti (Milošević, 2017).</p></header>
+ <p>\[W(x,y)=\max(0,\,x+y-1)\;\le\;x\otimes y\;\le\;\min(x,y)=M(x,y)\]</p>
  <div class="grid2">
   <div>
-   <p>Za \(y=1\) obe granice su jednake \(x\), pa iz t5 sledi t4. Obrnuto ne važi: standardni drastični proizvod ima neutralnu jedinicu, a ipak pada na t5.</p>
-   <p>Zato je za svaki operator dovoljno pitati da li ostaje u sivom pojasu na grafiku, za svaki par vrednosti.</p>
-   <label for="uy">y = <b id="uyv"></b></label><input id="uy" type="range" min="0" max="1" step="0.01" value="0.6">
+   <p>Za \(y=1\) obe granice su jednake \(x\), pa t5 povlači t4. Obrnuto ne važi: standardni drastični proizvod ispunjava t4, a ne ispunjava t5.</p>
+   <p>Operator je dopustiv GP samo ako za svaki par vrednosti leži u osenčenom pojasu. Pošto je svaka t-norma manja ili jednaka minimumu, za t-norme se uslov svodi na \(T\ge W\).</p>
+   <p>Iz monotonosti integrala sledi da svaki binarno dopustiv GP ima konjunktivnost \(1\le\alpha\le 3/2\). Obrnuto ne važi, pa se dopustivost proverava tačkasto.</p>
+   <label for="uy">Presek grafika za y = <b id="uyv"></b></label><input id="uy" type="range" min="0" max="1" step="0.01" value="0.6">
   </div>
   <div class="fig"><svg id="band" role="img" aria-label="Dopustiv pojas između W i M"></svg></div>
  </div>
 </section>
 
-<style>.opcard{min-height:200px}.opcard .f{font-size:18px;margin:8px 0}.badges{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.badges span{padding:3px 10px;border-radius:99px;font-size:14px;font-weight:600}</style>
-<section class="pg" id="skala" data-t="Skala operatora" data-p="GL operatori" hidden>
- <div class="eye">GL operatori <b>1 od 3</b></div>
- <h2>Sedamnaest operatora na jednoj skali konjunktivnosti</h2>
- <p class="lead">Konjunktivnost \(\alpha=2-3V\), gde je \(V\) srednja vrednost operatora na kvadratu. Na 1 je minimum, na 0 maksimum, na ½ aritmetička sredina. Kliknite operator.</p>
+<style>.opcard{min-height:210px;margin-top:10px}.opcard .f{font-size:18px;margin:10px 0;overflow-x:auto}.badges{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.badges span{padding:3px 10px;border-radius:99px;font-size:14px;font-weight:600}#scale g{transition:opacity .2s}#scale:hover g{opacity:.55}#scale g:hover{opacity:1}</style>
+<section class="pg" id="skala" data-t="Skala konjunktivnosti" data-p="UGCD operatori" hidden>
+ <header class="hd"><div class="eye">UGCD operatori <b>1 od 3</b></div>
+ <h2>Sedamnaest UGCD operatora uređenih po konjunktivnosti</h2>
+ <p class="lead">Globalna konjunktivnost je \(\alpha=2-3V\), gde je \(V\) zapremina ispod operatora na jediničnom kvadratu (Dujmović, 2025). Minimum ima \(\alpha=1\), maksimum \(\alpha=0\), a aritmetička sredina \(\alpha=1/2\).</p></header>
  <div class="fig" style="min-height:190px"><svg id="scale" role="img" aria-label="Skala konjunktivnosti sa 17 operatora"></svg></div>
  <div class="card opcard" id="opD" aria-live="polite"></div>
 </section>
 
-<section class="pg" id="lab" data-t="Laboratorija atoma" data-p="GL operatori" hidden>
- <div class="eye">GL operatori <b>2 od 3</b></div>
- <h2>Laboratorija: izaberite operator i pogledajte gde atomi postaju negativni</h2>
- <p class="lead">Jedan klizač prolazi kroz celu UGCD familiju. Karta boji crveno svaki par na kome operator izlazi iz pojasa \([W,M]\).</p>
+<section class="pg" id="lab" data-t="Laboratorija atoma" data-p="UGCD operatori" hidden>
+ <header class="hd"><div class="eye">UGCD operatori <b>2 od 3</b></div>
+ <h2>Laboratorija atoma: oblast u kojoj operator nije dopustiv</h2>
+ <p class="lead">Klizač \(\alpha\) prolazi kroz celu UGCD familiju. Disjunktivni operatori računaju se kao duali, \(F^*(x,y)=1-F(1-x,1-y)\). Na mapi su crvenom bojom označeni parovi za koje operator izlazi iz intervala \([W,M]\).</p></header>
  <div class="grid2">
   <div class="card">
    <div class="chips" id="chips"></div>
@@ -192,7 +206,7 @@ main{margin-left:var(--side);min-height:100vh;display:flex;flex-direction:column
    <label for="ys">y = <b id="yv"></b></label><input id="ys" type="range" min="0" max="1" step="0.01" value="0.75">
    <div class="scroll" style="margin-top:12px"><table id="stat"></table></div>
   </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:18px;align-items:start">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:18px;align-items:start">
    <div>
     <div class="note">Presek i dopustiv interval</div>
     <div class="big" id="qv"></div>
@@ -201,24 +215,24 @@ main{margin-left:var(--side);min-height:100vh;display:flex;flex-direction:column
     <div class="rows" id="atoms"></div>
     <div class="verdict" id="ver"></div>
    </div>
-   <div class="heat"><canvas id="hm" width="120" height="120" aria-label="Karta dopustivosti"></canvas><div class="note">x vodoravno, y uspravno. Bela tačka je izabrani par.</div></div>
+   <div><div class="heat"><canvas id="hm" width="120" height="120" aria-label="Mapa dopustivosti"></canvas><div class="tip" id="hmt"></div></div><p class="note" style="text-align:center;margin-top:8px">x vodoravno, y uspravno. Pređite preko mape za vrednosti, klikom birate par.</p></div>
   </div>
  </div>
 </section>
 
-<section class="pg" id="rezultati" data-t="Rezultat provere" data-p="GL operatori" hidden>
- <div class="eye">GL operatori <b>3 od 3</b></div>
- <h2>t1 i t3 važe svuda, t4 i t5 samo u pojasu od minimuma do proizvoda</h2>
- <p class="lead">Za svaki operator i svaki uslov dat je dokaz ili konkretan kontraprimer. Filteri sužavaju tabelu.</p>
- <div class="chips" id="filt" style="margin-bottom:14px"></div>
+<section class="pg" id="rezultati" data-t="Rezultati provere" data-p="UGCD operatori" hidden>
+ <header class="hd"><div class="eye">UGCD operatori <b>3 od 3</b></div>
+ <h2>Komutativnost i monotonost važe za sve operatore, a t4 i t5 samo za 1 ≤ α ≤ 5/4</h2>
+ <p class="lead">Za svaki operator i svaki uslov dat je dokaz ili kontraprimer. Standardni drastični proizvod \(T_D\), koji ne pripada UGCD familiji, prikazan je radi poređenja.</p></header>
+ <div class="chips" id="filt" style="margin-bottom:14px;justify-content:center"></div>
  <div class="scroll"><table id="t17"></table></div>
- <p class="note" style="margin-top:10px">Od 17 operatora t2 ispunjava 6, t4 ispunjava 3, t5 ispunjava 3, a svih pet samo C i CP. Standardni drastični proizvod \(T_D\) je dat kao uporedni red.</p>
+ <p class="note" style="margin-top:10px;text-align:center">Od 17 operatora t2 ispunjava šest, t4 i t5 po tri, a svih pet uslova samo C i CP.</p>
 </section>
 
-<section class="pg" id="drasticni" data-t="Drastični operatori" data-p="Ključni nalazi" hidden>
- <div class="eye">Ključni nalazi <b>1 od 4</b></div>
- <h2>Dva drastična operatora: jedan pada na neutralnosti, drugi samo na atomima</h2>
- <p class="lead">Dujmovićeva drastična konjunkcija \(\lfloor xy\rfloor\) i standardni drastični proizvod \(T_D\) razlikuju se samo na ivici kvadrata, ali to menja rezultat.</p>
+<section class="pg" id="drasticni" data-t="Drastični operatori" data-p="Ključni rezultati" hidden>
+ <header class="hd"><div class="eye">Ključni rezultati <b>1 od 4</b></div>
+ <h2>Standardni drastični proizvod pokazuje da t4 ne povlači t5</h2>
+ <p class="lead">Dujmovićeva drastična konjunkcija \(CC=\lfloor xy\rfloor\) (Dujmović, 2025) i standardni drastični proizvod \(T_D\) (Klement, Mesiar i Pap, 2000) jednaki su nuli u unutrašnjosti kvadrata, a razlikuju se kada je jedan argument jednak jedan.</p></header>
  <div class="grid2">
   <div class="card">
    <div class="chips" id="dsw"><button data-d="cc" aria-pressed="true">CC = ⌊xy⌋</button><button data-d="td">standardni T_D</button></div>
@@ -230,53 +244,54 @@ main{margin-left:var(--side);min-height:100vh;display:flex;flex-direction:column
  </div>
 </section>
 
-<section class="pg" id="neutralnost" data-t="Neutralnost jedinice" data-p="Ključni nalazi" hidden>
- <div class="eye">Ključni nalazi <b>2 od 4</b></div>
- <h2>Koliko operator odstupa od neutralnosti jedinice, toliko je negativan jedan atom</h2>
- <p class="lead">Na paru \((x,1)\) važi \(p_{00}=T(x,1)-x\). Odstupanje \(e(x)=T(x,1)-x\) je zato tačno deficit jednog atoma.</p>
+<section class="pg" id="neutralnost" data-t="Neutralnost jedinice" data-p="Ključni rezultati" hidden>
+ <header class="hd"><div class="eye">Ključni rezultati <b>2 od 4</b></div>
+ <h2>Odstupanje od neutralnosti jedinice jednako je deficitu jednog atoma</h2>
+ <p class="lead">Na paru \((x,1)\) važi \(p_{00}=e\) i \(p_{10}=-e\), gde je \(e(x)=T(x,1)-x\). Svako odstupanje različito od nule daje negativan atom čiji je deficit tačno \(|e|\).</p></header>
  <div class="grid2">
   <div>
-   <p>Grafik prikazuje najveće odstupanje \(E(\alpha)=\sup_x|T(x,1)-x|\) za celu skalu. Pređite mišem preko krive.</p>
-   <p>Nula je samo na \(1\le\alpha\le 5/4\). Za idempotentne konjunkcije, koje su pozitivno homogene, prosečno odstupanje ima zatvoren oblik:</p>
+   <p>Grafik prikazuje najveće odstupanje \(E(\alpha)=\sup_x|e(x)|\) duž cele skale. Vrednost je nula samo za \(1\le\alpha\le 5/4\). Za Dujmovićevu \(CC\) je \(E=1\), a za \(T_D\), koji ne pripada UGCD familiji, \(E=0\).</p>
+   <p>Za pozitivno homogene idempotentne konjunkcije (C, HC, TC, SC, A) prosečno odstupanje linearno opada sa konjunktivnošću:</p>
    <p>\[\bar e_\alpha=\int_0^1\big(T(x,1)-x\big)\,dx=\frac{1-\alpha}{2}\]</p>
-   <div class="card soft" id="eTip" aria-live="polite">Pređite preko grafika.</div>
+   <div class="card soft" id="eTip" aria-live="polite">Pređite preko grafika za vrednost u tački.</div>
   </div>
-  <div class="fig" style="min-height:380px"><svg id="ech" role="img" aria-label="Najveće odstupanje od neutralnosti jedinice"></svg></div>
+  <div><div class="fig" style="min-height:370px"><svg id="ech" role="img" aria-label="Najveće odstupanje od neutralnosti jedinice"></svg></div><p class="note" style="text-align:center">Puna linija: \(E(\alpha)\). Isprekidana linija: \((1-\alpha)/2\) za \(1/2\le\alpha\le1\).</p></div>
  </div>
 </section>
 
-<section class="pg" id="lhc" data-t="Niska hiperkonjunkcija" data-p="Ključni nalazi" hidden>
- <div class="eye">Ključni nalazi <b>3 od 4</b></div>
- <h2>Niska hiperkonjunkcija je neasocijativna, ali dopustiva za bilo koji broj atributa</h2>
- <p class="lead">\(H_\lambda=(1-\lambda)\min(x,y)+\lambda xy\), sa \(\alpha=1+\lambda/4\). Kad se presek više atributa zadaje direktno, atomi su mešavina atoma minimuma i proizvoda i ne mogu biti negativni.</p>
+<section class="pg" id="lhc" data-t="Niska hiperkonjunkcija" data-p="Ključni rezultati" hidden>
+ <header class="hd"><div class="eye">Ključni rezultati <b>3 od 4</b></div>
+ <h2>Niska hiperkonjunkcija nije asocijativna, ali daje nenegativne atome za proizvoljan broj atributa</h2>
+ <p class="lead">\(H_\lambda=(1-\lambda)\min(x,y)+\lambda xy\), uz \(\alpha=1+\lambda/4\) (Dujmović, 2025). Kada se presek \(n\) atributa zadaje direktno, \(H^{(n)}_\lambda=(1-\lambda)\min_i x_i+\lambda\prod_i x_i\), svaki atom je konveksna kombinacija atoma minimuma i proizvoda.</p></header>
  <div class="grid2">
   <div class="card">
-   <div class="chips" id="mdl"><button data-m="lhc" aria-pressed="true">LHC: min i proizvod</button><button data-m="pw">proizvod i Lukašijevič</button></div>
-   <label for="lm">Težina λ ili μ = <b id="lmv"></b></label><input id="lm" type="range" min="0" max="1" step="0.01" value="0.5">
+   <div class="chips" id="mdl"><button data-m="lhc" aria-pressed="true">minimum i proizvod (LHC)</button><button data-m="pw">proizvod i Lukašijevičeva t-norma</button></div>
+   <label for="lm">Težina λ, odnosno μ = <b id="lmv"></b></label><input id="lm" type="range" min="0" max="1" step="0.01" value="0.5">
    <label for="a3">a = <b id="a3v"></b></label><input id="a3" type="range" min="0" max="1" step="0.01" value="0.5">
    <label for="b3">b = <b id="b3v"></b></label><input id="b3" type="range" min="0" max="1" step="0.01" value="0.5">
    <label for="c3">c = <b id="c3v"></b></label><input id="c3" type="range" min="0" max="1" step="0.01" value="0.5">
-   <div class="verdict" id="assoc" style="background:var(--soft)"></div>
+   <div class="verdict" id="assoc" style="background:var(--soft);font-weight:500"></div>
   </div>
   <div>
    <div class="note">Osam atoma za izabranu trojku</div>
    <div class="rows" id="atoms3"></div>
    <div class="verdict" id="v3"></div>
-   <p class="note" style="margin-top:10px">Za mešavinu proizvoda i Lukašijevičeve t-norme u tački \((\tfrac12,\tfrac12,\tfrac12)\) prazan atom iznosi \((1-5\mu)/8\). Konstrukcija \((1-\varepsilon,1-\varepsilon,\tfrac32\varepsilon)\), \(\varepsilon=\mu/4\), daje negativan atom za svako \(\mu>0\).</p>
+   <p class="note" style="margin-top:12px">Analogna mešavina proizvoda i Lukašijevičeve t-norme dopustiva je za dva atributa, ali ne i za tri. U tački \((\tfrac12,\tfrac12,\tfrac12)\) prazan atom iznosi \((1-5\mu)/8\), a tačka \((1-\varepsilon,1-\varepsilon,\tfrac32\varepsilon)\), \(\varepsilon=\mu/4\), daje negativan atom za svako \(\mu>0\).</p>
   </div>
  </div>
 </section>
 
-<section class="pg" id="pseudo" data-t="Pseudo-logička agregacija" data-p="Ključni nalazi" hidden>
- <div class="eye">Ključni nalazi <b>4 od 4</b></div>
- <h2>Pseudo-logička agregacija daje tačno sedam UGCD operatora, pet uz asocijativni presek</h2>
- <p class="lead">\(G=\mu_{00}+(\mu_{10}-\mu_{00})x+(\mu_{01}-\mu_{00})y+\Delta q\) (Radojević, 2008). Na svakoj ivici kvadrata \(G\) je prava, pa svaki operator koji na ivici nije afin otpada.</p>
+<section class="pg" id="pseudo" data-t="Pseudologička agregacija" data-p="Ključni rezultati" hidden>
+ <header class="hd"><div class="eye">Ključni rezultati <b>4 od 4</b></div>
+ <h2>Pseudologička agregacija tačno realizuje sedam UGCD operatora, pet uz asocijativni GP</h2>
+ <p class="lead">Pseudologička funkcija je konveksna kombinacija generalizovanih Bulovih polinoma (Radojević, 2008). Za dva atributa svodi se na četiri ocene atoma.</p></header>
+ <p>\[G=\mu_{00}+(\mu_{10}-\mu_{00})x+(\mu_{01}-\mu_{00})y+\Delta q,\qquad \Delta=\mu_{11}-\mu_{10}-\mu_{01}+\mu_{00}\]</p>
  <div class="grid2">
   <div class="card">
    <div class="chips" id="pre"></div>
    <label for="gp">Generalizovani proizvod q</label>
-   <select id="gp"><option value="min">minimum</option><option value="prod">proizvod</option><option value="lhc">LHC sa λ</option></select>
-   <label for="pl">λ za LHC = <b id="plv"></b></label><input id="pl" type="range" min="0" max="1" step="0.01" value="0.5">
+   <select id="gp"><option value="min">minimum</option><option value="prod">proizvod</option><option value="lhc">LHC sa težinom λ</option></select>
+   <label for="pl">λ = <b id="plv"></b></label><input id="pl" type="range" min="0" max="1" step="0.01" value="0.5">
    <label for="m00">μ₀₀ = <b id="m00v"></b></label><input id="m00" type="range" min="0" max="1" step="0.05" value="0">
    <label for="m10">μ₁₀ = <b id="m10v"></b></label><input id="m10" type="range" min="0" max="1" step="0.05" value="0.5">
    <label for="m01">μ₀₁ = <b id="m01v"></b></label><input id="m01" type="range" min="0" max="1" step="0.05" value="0.5">
@@ -285,102 +300,98 @@ main{margin-left:var(--side);min-height:100vh;display:flex;flex-direction:column
   </div>
   <div>
    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:14px">
-    <div class="heat"><canvas id="gm" width="100" height="100" aria-label="Pseudo-logički agregat"></canvas><div class="note">\(G(x,y)\)</div></div>
-    <div class="heat"><canvas id="dm" width="100" height="100" aria-label="Razlika prema cilju"></canvas><div class="note">\(|G-F|\), crveno znači razliku</div></div>
+    <div><div class="heat"><canvas id="gm" width="100" height="100" aria-label="Pseudologička funkcija G"></canvas></div><p class="note" style="text-align:center;margin:6px 0 0">\(G(x,y)\)</p></div>
+    <div><div class="heat"><canvas id="dm" width="100" height="100" aria-label="Razlika prema ciljnom operatoru"></canvas></div><p class="note" style="text-align:center;margin:6px 0 0">\(|G-F|\), crvenom bojom gde je razlika veća od nule</p></div>
    </div>
    <div class="verdict" id="pv"></div>
-   <div class="scroll" style="margin-top:14px"><table>
+   <p class="note" style="margin-top:12px">Za svaki dopustiv presek važi \(q(x,1)=x\) i \(q(x,0)=0\), pa je \(G\) na svakoj ivici kvadrata linearna. Operator koji na ivici nije afin nema tačnu realizaciju.</p>
+   <div class="scroll"><table>
     <tr><th>Operatori</th><th class="n">Broj</th><th>Konstrukcija ili prepreka</th></tr>
-    <tr><td>C, CP, D, DP</td><td class="n">4</td><td>konjunkcija ili disjunkcija uz minimum ili proizvod</td></tr>
+    <tr><td>C, CP, D, DP</td><td class="n">4</td><td>konjunkcija ili disjunkcija uz minimum, odnosno proizvod</td></tr>
     <tr><td>A</td><td class="n">1</td><td>jednake težine dva iskaza, uz svaki dopustiv presek</td></tr>
-    <tr><td>LHC, LHD</td><td class="n">2</td><td>uz \(q=H_\lambda\), ako se dopusti neasocijativan presek</td></tr>
-    <tr><td>CC, HHC, HC, TC, SC i duali</td><td class="n">10</td><td>nema tačne realizacije, pada uslov na ivici</td></tr>
+    <tr><td>LHC, LHD</td><td class="n">2</td><td>uz \(q=H_\lambda\), ako se dopušta neasocijativan binarni presek</td></tr>
+    <tr><td>CC, HHC, HC, TC, SC i njihovi duali</td><td class="n">10</td><td>nema tačne realizacije, nije ispunjen nužan uslov na ivici</td></tr>
    </table></div>
   </div>
  </div>
 </section>
 
-<section class="pg" id="tnorme" data-t="Parametarske t-norme" data-p="Alternative i podaci" hidden>
- <div class="eye">Alternative i podaci <b>1 od 2</b></div>
- <h2>Frankova t-norma je najbliža asocijativna zamena za LHC, prosečno 2,1% udaljena</h2>
- <p class="lead">Osam familija (Klement, Mesiar i Pap, 2000) upareno je sa linearnom osnovom po istoj konjunktivnosti, na 41 vrednosti parametra i \(10^6\) istih parova. Ispod je poređenje uživo.</p>
- <style>.tabs{display:flex;gap:6px;margin:18px 0 12px;flex-wrap:wrap}.tabs button[aria-selected=true]{background:var(--deep);color:#fff;border-color:var(--deep)}.tp[hidden]{display:none}.tp{animation:fade .45s}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}</style>
- <div class="tabs" role="tablist" id="ttabs"><button role="tab" aria-selected="true" data-t="t1">Frank uživo</button><button role="tab" aria-selected="false" data-t="t2">Svih osam familija</button><button role="tab" aria-selected="false" data-t="t3">Udeo ispod W</button></div>
+<style>.tabs{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap;justify-content:center}.tabs button[aria-selected=true]{background:var(--deep);color:#fff;border-color:var(--deep)}.tp[hidden]{display:none}.tp{animation:fade .45s var(--ease)}.grp td{background:var(--soft);font-weight:600;color:var(--deep)}</style>
+<section class="pg" id="tnorme" data-t="Parametarske t-norme" data-p="T-norme i podaci" hidden>
+ <header class="hd"><div class="eye">T-norme i podaci <b>1 od 2</b></div>
+ <h2>Frankova t-norma je najbliža asocijativna aproksimacija niske hiperkonjunkcije</h2>
+ <p class="lead">Osam parametarskih familija (Klement, Mesiar i Pap, 2000) upoređeno je sa linearnom osnovom na intervalima \(M\to\Pi\), \(\Pi\to W\) i \(W\to D\). Član familije bira se tako da ima istu konjunktivnost kao osnova, na 41 vrednosti parametra i \(10^6\) istih parova.</p></header>
+ <div class="tabs" role="tablist" id="ttabs"><button role="tab" aria-selected="true" data-t="t1">Frankova t-norma i LHC</button><button role="tab" aria-selected="false" data-t="t2">Tabela odstupanja</button><button role="tab" aria-selected="false" data-t="t3">Grafik δrel</button><button role="tab" aria-selected="false" data-t="t4">Udeo parova ispod W</button></div>
  <div class="tp" id="t1"><div class="grid2">
   <div class="card">
-   <label for="fl">λ za LHC = <b id="flv"></b> · α = <b id="fav"></b></label><input id="fl" type="range" min="0.025" max="0.975" step="0.025" value="0.5">
+   <label for="fl">λ = <b id="flv"></b> · α = <b id="fav"></b></label><input id="fl" type="range" min="0.025" max="0.975" step="0.025" value="0.5">
    <div class="scroll" style="margin-top:10px"><table id="ft"></table></div>
-   <p class="note" style="margin-top:8px">Uživo se računa na mreži 80×80, pa brojevi malo odstupaju od vrednosti u radu.</p>
+   <p class="note" style="margin-top:8px">Vrednosti se računaju na mreži 80 × 80, pa neznatno odstupaju od vrednosti dobijenih na \(10^6\) slučajnih parova.</p>
   </div>
-  <div><div class="note">Presek duž prave \(y=0{,}6\): <b style="color:var(--ink)">LHC</b>, <b style="color:var(--bad)">Frank</b>, isprekidano minimum i proizvod</div><div class="fig"><svg id="fc" role="img" aria-label="Poređenje LHC i Franka"></svg></div></div>
+  <div><p class="note">Presek grafika za \(y=0{,}6\): <b style="color:var(--ink)">LHC</b>, <b style="color:var(--bad)">Frankova t-norma</b>, isprekidano minimum i proizvod.</p><div class="fig"><svg id="fc" role="img" aria-label="Poređenje LHC i Frankove t-norme"></svg></div></div>
  </div></div>
  <div class="tp" id="t2" hidden>
-  <img src="assets/fig-odstupanje-rel.png" alt="Procentualno odstupanje osam familija od linearne osnove" style="max-width:100%;border-radius:10px">
-  <div class="scroll" style="margin-top:12px"><table>
-   <tr><th>Interval</th><th>Najbliža familija</th><th class="n">Prosečno δrel</th><th class="n">Najveće δrel</th><th>Negativan atom za n ≤ 5</th></tr>
-   <tr><td>minimum → proizvod</td><td>Frank</td><td class="n">2,12%</td><td class="n">3,17%</td><td>nije pronađen</td></tr>
-   <tr><td>proizvod → Lukašijevič</td><td>Frank</td><td class="n">3,12%</td><td class="n">5,00%</td><td>pronađen</td></tr>
-   <tr><td>Lukašijevič → drastični</td><td>nema bliske, 45% do 89%</td><td class="n">/</td><td class="n">do 193,7%</td><td>binarni kontraprimer</td></tr>
-  </table></div>
+  <div class="scroll"><table id="t12"></table></div>
+  <p class="note" style="margin-top:8px">δrel je prosečna apsolutna razlika u odnosu na prosečnu vrednost osnove, a δint u odnosu na širinu intervala. *Hamaherova familija pokriva samo deo intervala \(M\to\Pi\). Na zajedničkih 20 tačaka Frankova t-norma ima najmanje odstupanje, 1,71%.</p>
  </div>
- <div class="tp" id="t3" hidden><img src="assets/fig-udeo-ispod-W.png" alt="Udeo parova u kojima je t-norma manja od Lukašijevičeve" style="max-width:100%;border-radius:10px"></div>
+ <div class="tp" id="t3" hidden><img src="assets/fig-odstupanje-rel.png" alt="Relativno odstupanje osam familija od linearne osnove" style="max-width:100%;border-radius:10px;display:block;margin:0 auto"></div>
+ <div class="tp" id="t4" hidden><img src="assets/fig-udeo-ispod-W.png" alt="Udeo parova u kojima je t-norma manja od Lukašijevičeve" style="max-width:100%;border-radius:10px;display:block;margin:0 auto"></div>
 </section>
 
-<section class="pg" id="podaci" data-t="Spearman i Wine" data-p="Alternative i podaci" hidden>
- <div class="eye">Alternative i podaci <b>2 od 2</b></div>
- <h2>Težina preseka može da se proceni iz Spearmanove korelacije</h2>
- <p class="lead">Integral kopule određuje Spearmanov koeficijent, pa za mešavinu minimuma i proizvoda važi \(\rho_S(H_\lambda)=1-\lambda\).</p>
+<section class="pg" id="podaci" data-t="Procena parametra" data-p="T-norme i podaci" hidden>
+ <header class="hd"><div class="eye">T-norme i podaci <b>2 od 2</b></div>
+ <h2>Težina proizvoda u LHC određena je Spirmanovom korelacijom</h2>
+ <p class="lead">Spirmanov koeficijent je afina funkcija integrala kopule, \(\rho_S=12\iint C-3\). Za mešavinu minimuma i proizvoda sledi \(\lambda=1-\rho_S\).</p></header>
  <p>\[\rho_S(H_\lambda)=12\Big(\frac{1-\lambda}{3}+\frac{\lambda}{4}\Big)-3=1-\lambda\]</p>
  <div class="grid2">
   <div>
-   <p>Test na skupu <i>Wine</i>: 178 vina, 78 parova atributa, kvartilni pragovi, 124 vina za procenu i 54 za proveru.</p>
-   <p>Učenje λ iz preseka spušta grešku LHC sa 5,07 na 4,73 procentna poena, ali proizvod ostaje najbolji po MAE za pozitivnu korelaciju. Za negativnu korelaciju, izvan dometa LHC, Frank i Schweizer-Sklar su bolji od proizvoda.</p>
-   <div class="chips" id="wsw"><button data-w="0" aria-pressed="true">pozitivna korelacija</button><button data-w="1">negativna korelacija</button></div>
-   <p class="note" style="margin-top:12px">Jedna podela uzorka. Stabilnost treba proveriti na ponovljenim podelama i drugom skupu.</p>
+   <p>Skup <i>Wine</i> sadrži 178 vina i 13 hemijskih merenja, odnosno 78 parova atributa. Stratifikovanom podelom prema sorti dobijena su 124 vina za procenu i 54 za proveru. Pragovi su kvartili iz uzorka za procenu.</p>
+   <p>Procena težine iz posmatranih preseka smanjuje MAE modela LHC sa 5,07 na 4,73 procentna poena, ali najmanji MAE ima proizvod. Za negativnu korelaciju, izvan opsega LHC, Frankova i Švajcer-Sklarova familija imaju manje greške od proizvoda.</p>
+   <div class="chips" id="wsw"><button data-w="0" aria-pressed="true">nenegativna korelacija</button><button data-w="1">negativna korelacija</button></div>
+   <p class="note" style="margin-top:12px">Rezultati potiču iz jedne podele uzorka. Nulta korelacija u opštem slučaju ne dokazuje nezavisnost.</p>
   </div>
   <div class="card"><div class="note" id="wcap"></div><div class="rows" id="wbar" style="margin-top:8px"></div></div>
  </div>
 </section>
 
-<section class="pg" id="finansije" data-t="Finansije" data-p="Primena i dalje" hidden>
- <div class="eye">Primena i dalje <b>1 od 2</b></div>
- <h2>Primena u finansijama: presek kao verovatnoća zajedničkog pada</h2>
- <p class="lead">Ako je A događaj „prinos prve akcije ispod svog kvantila q“, a B isto za drugu, onda je \(P(A\cap B)\) generalizovani proizvod margina. Izbor preseka postaje izbor modela zavisnosti u repu.</p>
+<section class="pg" id="finansije" data-t="Primena u finansijama" data-p="Primena i pitanja" hidden>
+ <header class="hd"><div class="eye">Primena i pitanja <b>1 od 2</b></div>
+ <h2>Moguća primena: presek kao verovatnoća zajedničkog pada</h2>
+ <p class="lead">Neka je A događaj da prinos prve hartije bude ispod kvantila \(q\), a B isti događaj za drugu. Tada je \(P(A\cap B)\) vrednost GP za margine \(q\) i \(q\), pa izbor GP određuje model zavisnosti u donjem repu.</p></header>
  <div class="grid2">
   <div class="card">
-   <label for="rho">Spearmanova korelacija ρ = <b id="rhov"></b></label><input id="rho" type="range" min="0" max="1" step="0.05" value="0.6">
-   <label for="qq">Kvantil pada q = <b id="qqv"></b></label><input id="qq" type="range" min="0.05" max="0.5" step="0.05" value="0.1">
-   <p class="note" style="margin-top:12px">LHC dobija λ = 1 − ρ. Frank dobija parametar sa istom Spearmanovom korelacijom. Ovo je ilustracija formula, ne procena na stvarnim prinosima.</p>
+   <label for="rho">Spirmanova korelacija ρ = <b id="rhov"></b></label><input id="rho" type="range" min="0" max="1" step="0.05" value="0.6">
+   <label for="qq">Kvantil q = <b id="qqv"></b></label><input id="qq" type="range" min="0.05" max="0.5" step="0.05" value="0.1">
+   <p class="note" style="margin-top:12px">LHC koristi \(\lambda=1-\rho\), a Frankova t-norma parametar sa istom Spirmanovom korelacijom. Prikaz ilustruje formule i nije procena na stvarnim prinosima.</p>
   </div>
-  <div><div class="note">Verovatnoća da obe padnu</div><div class="rows" id="fin"></div><div class="note" style="margin-top:12px">Uslovna verovatnoća P(B pada | A pala)</div><div class="rows" id="fin2"></div></div>
+  <div><div class="note">\(P(A\cap B)\)</div><div class="rows" id="fin"></div><div class="note" style="margin-top:12px">\(P(B\mid A)\)</div><div class="rows" id="fin2"></div></div>
  </div>
- <h3 style="margin-top:30px">Pravci koje predlažem</h3>
- <style>.acc details{border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:0 16px;transition:background .25s}.acc details[open]{background:var(--soft)}.acc summary{cursor:pointer;font-weight:600;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:10px}.acc summary::after{content:"+";font-size:20px;line-height:1;transition:transform .25s}.acc details[open] summary::after{transform:rotate(45deg)}.acc p{padding-bottom:6px}</style>
+ <h3 style="margin-top:32px;text-align:center">Predloženi pravci</h3>
+ <style>.acc{max-width:860px;margin:0 auto}.acc details{border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:0 16px;transition:background .25s,border-color .25s}.acc details:hover{border-color:#c9d8cf}.acc details[open]{background:var(--soft)}.acc summary{cursor:pointer;font-weight:600;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:10px}.acc summary::-webkit-details-marker{display:none}.acc summary::after{content:"+";font-size:20px;line-height:1;transition:transform .25s}.acc details[open] summary::after{transform:rotate(45deg)}.acc p{padding-bottom:6px;animation:fade .35s}</style>
  <div class="acc">
-  <details open><summary>λ učen po kvalitetu odluke</summary><p>Umesto greške preseka, parametar se bira po rezultatu odluke u portfoliju, na primer zadržati ili rebalansirati, neto od transakcionih troškova. Zatim poređenje sa λ iz korelacije.</p></details>
-  <details><summary>Matrica λᵢⱼ za ceo portfolio</summary><p>Svaki par instrumenata dobija svoj presek, a trojni interval iz rada proverava da li je kombinacija dopustiva. To je uslov da se iz parova složi celina.</p></details>
-  <details><summary>Režimi tržišta</summary><p>U krizi korelacije rastu, pa λ pada ka minimumu. Promenljiv λ po režimu daje objašnjiv model zajedničkih padova.</p></details>
-  <details><summary>Dvostepena šema za izbor investicija</summary><p>IBA računa logičke uslove nad atributima instrumenata (rizik, likvidnost, trošak), a GL agregira ispunjenost zahteva investitora sa izabranom konjunktivnošću. Nastavak master rada o profilisanju investitora.</p></details>
-  <details><summary>Negativna zavisnost</summary><p>Zlato i obveznice prema akcijama daju parove izvan dometa LHC. Tu Frank i Schweizer-Sklar imaju prednost, pa interval od proizvoda do Lukašijeviča dobija praktičan smisao.</p></details>
+  <details open><summary>Procena λ prema kvalitetu odluke</summary><p>Parametar se bira prema ishodu odluke u portfoliju, na primer zadržavanja ili rebalansiranja neto od transakcionih troškova, i poredi se sa procenom iz korelacije.</p></details>
+  <details><summary>Matrica težina λᵢⱼ za portfolio</summary><p>Svaki par hartija dobija sopstveni presek. Potrebno je utvrditi kada je kombinacija parova dopustiva za tri i više atributa.</p></details>
+  <details><summary>Režimi tržišta</summary><p>U periodima krize korelacije rastu, pa se λ približava nuli i model prelazi ka minimumu. Promenljiv parametar daje interpretabilan model zajedničkih padova.</p></details>
+  <details><summary>Dvostepeni model izbora investicija</summary><p>IBA računa logičke uslove nad atributima instrumenata (rizik, likvidnost, troškovi), a GL agregira stepen ispunjenosti zahteva investitora sa izabranom konjunktivnošću.</p></details>
+  <details><summary>Negativna zavisnost</summary><p>Parovi kao što su zlato ili obveznice prema akcijama izlaze iz opsega LHC. Na tom području Frankova i Švajcer-Sklarova familija daju manje greške, pa interval \(\Pi\to W\) dobija praktičan značaj.</p></details>
  </div>
 </section>
 
-<section class="pg" id="dalje" data-t="Otvorena pitanja" data-p="Primena i dalje" hidden>
- <div class="eye">Primena i dalje <b>2 od 2</b></div>
- <h2>Otvorena pitanja za zajednički rad</h2>
- <p class="lead">Ovo su pitanja na kojima bi zajednički rad mogao da se gradi.</p>
- <style>.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:14px;margin:20px 0}.qs .card{border-top:4px solid var(--deep)}.qs .card:nth-child(2n){border-top-color:var(--mid)}.qs .card:nth-child(3n){border-top-color:var(--lime)}</style>
+<section class="pg" id="dalje" data-t="Otvorena pitanja" data-p="Primena i pitanja" hidden>
+ <header class="hd"><div class="eye">Primena i pitanja <b>2 od 2</b></div>
+ <h2>Otvorena pitanja</h2>
+ <p class="lead">Pitanja za dalji rad.</p></header>
+ <style>.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:14px;margin:0 0 26px}.qs .card{border-top:4px solid var(--deep)}.qs .card:nth-child(2n){border-top-color:var(--mid)}.qs .card:nth-child(3n){border-top-color:#9fcf5a}.qs p{margin:0}</style>
  <div class="qs">
-  <div class="card"><h3>Asocijativnost</h3><p>Da li je odustajanje od asocijativnosti na vrednosnom nivou prihvatljivo za IBA, ako se presek više atributa zadaje direktno?</p></div>
-  <div class="card"><h3>Trojni interval</h3><p>Kada je trojni interval neprazan ako svaki par ima svoju LHC težinu?</p></div>
-  <div class="card"><h3>Asocijativna zamena</h3><p>Koja je najbolja asocijativna aproksimacija LHC, Frank ili nešto treće, i po kojoj meri?</p></div>
-  <div class="card"><h3>Pragovi iz GL</h3><p>Mogu li se pragovi GL, na primer \(\alpha=3/4\), preneti u IBA kroz pseudo-logičku agregaciju?</p></div>
-  <div class="card"><h3>Prva primena</h3><p>Koja primena u finansijama bi bila najjači prvi primer za rad?</p></div>
+  <div class="card lift"><h3>Asocijativnost</h3><p>Da li je odustajanje od asocijativnosti na vrednosnom nivou prihvatljivo u IBA ako se presek više atributa zadaje direktno?</p></div>
+  <div class="card lift"><h3>Različite težine po parovima</h3><p>Pod kojim uslovima su atomi nenegativni ako svaki par atributa ima sopstvenu težinu λᵢⱼ?</p></div>
+  <div class="card lift"><h3>Asocijativna aproksimacija</h3><p>Da li je Frankova t-norma najbolja asocijativna aproksimacija LHC, i prema kojoj meri odstupanja?</p></div>
+  <div class="card lift"><h3>Pragovi gradirane logike</h3><p>Mogu li se pragovi GL, na primer \(\alpha=3/4\), preneti u IBA putem pseudologičke agregacije?</p></div>
+  <div class="card lift"><h3>Primena</h3><p>Koja primena u finansijama je najpogodnija kao prvi primer?</p></div>
  </div>
  <div class="card soft">
   <h3>Literatura</h3>
-  <p class="note" style="max-width:none">Dujmović, J. (2025). <i>Graded Logic</i>. Springer.<br>Klement, E. P., Mesiar, R. i Pap, E. (2000). <i>Triangular Norms</i>. Kluwer.<br>Radojević, D. (2008). <i>Mathware &amp; Soft Computing</i>, 15(1).<br>Milošević, P. (2017). Doktorska disertacija, Fakultet organizacionih nauka.</p>
-  <p class="note" style="margin:0">Anđela Aleksandrić · Fakultet organizacionih nauka, Univerzitet u Beogradu</p>
+  <p class="note" style="margin:0;line-height:1.8">Dujmović, J. (2025). <i>Graded Logic: Modeling Human Commonsense Reasoning in Decision-Making and AI</i>. Springer.<br>Grabisch, M., Marichal, J.-L., Mesiar, R. i Pap, E. (2009). <i>Aggregation functions</i>. Cambridge University Press.<br>Klement, E. P., Mesiar, R. i Pap, E. (2000). <i>Triangular norms</i>. Kluwer Academic Publishers.<br>Milošević, P. (2017). <i>IFS-IBA pristup: interpolativna Bulova algebra u teoriji intuicionističkih fazi skupova</i> (doktorska disertacija). Univerzitet u Beogradu, Fakultet organizacionih nauka.<br>Radojević, D. (2008). Logical aggregation based on interpolative Boolean algebra. <i>Mathware &amp; Soft Computing, 15</i>(1), 125–141.</p>
  </div>
 </section>
 
@@ -395,6 +406,8 @@ const $=id=>document.getElementById(id);
 const fmt=(v,d=3)=>(Math.abs(v)<5e-13?0:v).toFixed(d).replace('.',',').replace('-','−');
 const OK='#1d7a4c',BAD='#e5533d',DEEP='#00463c',MID='#2f7d68',LIME='#d9f0b0',MUTE='#5b6a64',LINE='#e2e8e4';
 const verdict=(el,ok,t)=>{el.className='verdict '+(ok?'ok':'bad');el.textContent=t};
+const tex=(s,d)=>window.katex?katex.renderToString(s,{throwOnError:false,displayMode:!!d}):s;
+const km=el=>{if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})};
 
 /* operatori */
 const RT=-0.7201;
@@ -404,39 +417,41 @@ const aBias=gridAlpha((x,y)=>pm(RT,x,y),40)-.75;
 const rCache=new Map();
 function rOf(a){const k=Math.round(a*400);if(rCache.has(k))return rCache.get(k);let lo=-80,hi=RT;
  for(let i=0;i<34;i++){const m=(lo+hi)/2,am=gridAlpha((x,y)=>pm(m,x,y),40)-aBias;(am>a?lo=m:hi=m)}const r=(lo+hi)/2;rCache.set(k,r);return r}
-let TD=false;
 function conj(a,x,y){
- if(a>=2-1e-9)return TD?(Math.max(x,y)>=1?Math.min(x,y):0):(x*y>=1?1:0);
+ if(a>=2-1e-9)return x*y>=1?1:0;
  if(a>1.25+1e-9){const p=Math.sqrt(3/(2-a))-1;return Math.pow(x*y,p)}
  if(a>=1-1e-9){const l=Math.min(1,4*(a-1));return(1-l)*Math.min(x,y)+l*x*y}
  if(a>.75+1e-9)return pm(rOf(a),x,y);
  if(a>=.75-1e-9)return pm(RT,x,y);
  const k=4*a-2;return(1-k)*(x+y)/2+k*pm(RT,x,y)}
 const T=(a,x,y)=>a>=.5?conj(a,x,y):1-conj(1-a,1-x,1-y);
-const OPS=[['CC',2,2,'drastična konjunkcija','+++−−'],['HHC',1.25,2,'visoka hiperkonjunkcija','+−+−−',1.6],['CP',1.25,1.25,'proizvodna t-norma','+++++'],['LHC',1,1.25,'niska hiperkonjunkcija','+−+++',1.125],['C',1,1,'čista konjunkcija','+++++'],['HC',.75,1,'tvrda graded konjunkcija','+−+−−',.85],['TC',.75,.75,'granična konjunkcija','+−+−−'],['SC',.5,.75,'meka graded konjunkcija','+−+−−',.625],['A',.5,.5,'logička neutralnost','+−+−−'],['SD',.25,.5,'meka graded disjunkcija','+−+−−',.375],['TD',.25,.25,'granična disjunkcija','+−+−−'],['HD',0,.25,'tvrda graded disjunkcija','+−+−−',.15],['D',0,0,'čista disjunkcija','+++−−'],['LHD',-.25,0,'niska hiperdisjunkcija','+−+−−',-.125],['DP',-.25,-.25,'proizvodna t-konorma','+++−−'],['HHD',-1,-.25,'visoka hiperdisjunkcija','+−+−−',-.6],['DD',-1,-1,'drastična disjunkcija','+++−−']];
-const FORM={CC:'\\lfloor xy\\rfloor',HHC:'(xy)^{p},\\ p>1',CP:'xy',LHC:'(1-\\lambda)\\min(x,y)+\\lambda xy',C:'\\min(x,y)',HC:'\\text{sredina sa } r<-0{,}72',TC:'\\text{sredina sa } r\\approx-0{,}72',SC:'\\text{mešavina } A \\text{ i } TC',A:'\\tfrac{x+y}{2}',D:'\\max(x,y)',DP:'x+y-xy',DD:'\\text{dual od } CC'};
-const WHY=o=>{const a=(o[1]+o[2])/2;if(o[4]==='+++++')return'Ispunjava svih pet uslova. Leži u pojasu [W, M] za svaki par i ima neutralnu jedinicu.';
- if(o[0]==='LHC')return'Ispunjava t1, t3, t4 i t5. Gubi samo asocijativnost: dva grupisanja se razlikuju za λ(1−λ)/8.';
- if(o[0]==='CC')return'CC(x, 1) = 0 za svako x < 1, pa pada t4, a time i t5. Asocijativna je.';
- if(o[0]==='HHC')return'(x·1)^p = x^p < x, pa pada neutralnost jedinice. Za mnoge parove ide i ispod Lukašijevičeve granice W.';
- if(a<1)return'Za neke parove je iznad minimuma, pa je atom p₁₀ = x − q negativan. Na paru (x, 1) daje T(x, 1) > x, pa pada i t4.'+(o[4][1]==='+'?' Asocijativna je.':'');return''};
+const OPS=[['CC',2,2,'drastična konjunkcija','+++−−'],['HHC',1.25,2,'visoka hiperkonjunkcija','+−+−−',1.6],['CP',1.25,1.25,'proizvodna t-norma','+++++'],['LHC',1,1.25,'niska hiperkonjunkcija','+−+++',1.125],['C',1,1,'čista konjunkcija','+++++'],['HC',.75,1,'tvrda gradirana konjunkcija','+−+−−',.85],['TC',.75,.75,'granična konjunkcija','+−+−−'],['SC',.5,.75,'meka gradirana konjunkcija','+−+−−',.625],['A',.5,.5,'logička neutralnost','+−+−−'],['SD',.25,.5,'meka gradirana disjunkcija','+−+−−',.375],['TD',.25,.25,'granična disjunkcija','+−+−−'],['HD',0,.25,'tvrda gradirana disjunkcija','+−+−−',.15],['D',0,0,'čista disjunkcija','+++−−'],['LHD',-.25,0,'niska hiperdisjunkcija','+−+−−',-.125],['DP',-.25,-.25,'proizvodna t-konorma','+++−−'],['HHD',-1,-.25,'visoka hiperdisjunkcija','+−+−−',-.6],['DD',-1,-1,'drastična disjunkcija','+++−−']];
+const FORM={CC:'\\lfloor xy\\rfloor',HHC:'(xy)^{p},\\ \\ p=\\sqrt{3/(2-\\alpha)}-1',CP:'xy',LHC:'(1-\\lambda)\\min(x,y)+\\lambda xy,\\ \\ \\lambda=4(\\alpha-1)',C:'\\min(x,y)',HC:'M_r,\\ \\ r<-0{,}7201',TC:'M_r,\\ \\ r=-0{,}7201',SC:'(1-k)A+k\\,TC,\\ \\ k=4\\alpha-2',A:'(x+y)/2',SD:'SC^*',TD:'TC^*',HD:'HC^*',D:'\\max(x,y)',LHD:'LHC^*',DP:'x+y-xy',HHD:'HHC^*',DD:'CC^*'};
+function WHY(o){const a=(o[1]+o[2])/2;
+ if(o[4]==='+++++')return'Ispunjava svih pet uslova. Za svaki par vrednosti leži u intervalu [W, M] i ima neutralnu jedinicu.';
+ if(o[0]==='LHC')return'Ispunjava t1, t3, t4 i t5. Nije asocijativna: grupisanja trojke (1/4, 1/2, 1/2) razlikuju se za λ(1 − λ)/8.';
+ if(o[0]==='CC')return'Važi CC(x, 1) = 0 za x < 1, pa nisu ispunjeni t4 ni t5. Operator je asocijativan.';
+ if(o[0]==='HHC')return'Važi HHC(x, 1) = xᵖ < x za 0 < x < 1, pa nisu ispunjeni t4 ni t5. Operator nije asocijativan.';
+ const as=o[4][1]==='+'?' Operator je asocijativan.':' Operator nije asocijativan.';
+ if(a<=.25)return'Važi T(x, 1) = 1 za svako x, pa je na paru (x, 1) atom p₁₀ = x − 1 negativan. Nisu ispunjeni t4 ni t5.'+as;
+ return'Važi T(x, 1) > x za 0 < x < 1, pa je na paru (x, 1) atom p₁₀ negativan. Nisu ispunjeni t4 ni t5.'+as}
 const rep=o=>o[5]??o[1];
 function opOf(a){for(const o of OPS){if(o[1]===o[2]&&Math.abs(a-o[1])<.003)return o}for(const o of OPS){if(o[1]!==o[2]&&a>o[1]&&a<o[2])return o}return OPS[0]}
-const tex=(s,d)=>window.katex?katex.renderToString(s,{throwOnError:false,displayMode:!!d}):s;
-const km=el=>{if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})};
 function bar(lbl,v,lo,hi,col){const P=t=>(t-lo)/(hi-lo)*100,z=P(Math.max(lo,0)),p=P(Math.max(lo,Math.min(hi,v)));
  return `<div class="r"><span>${lbl}</span><div class="t"><div class="b" style="left:${Math.min(z,p)}%;width:${Math.abs(p-z)}%;background:${col}"></div>${lo<0?`<div class="z" style="left:${z}%"></div>`:''}</div><span class="v">${fmt(v)}</span></div>`}
 function heat(cv,f,mark){const c=cv.getContext('2d'),N=cv.width,img=c.createImageData(N,N);
  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=(i+.5)/N,y=1-(j+.5)/N,[v,bad]=f(x,y),k=4*(j*N+i);
-  if(bad){img.data[k]=229;img.data[k+1]=83+90*(1-v);img.data[k+2]=61+90*(1-v)}else{const t=v;img.data[k]=242-242*t;img.data[k+1]=248-178*t;img.data[k+2]=244-184*t}img.data[k+3]=255}
+  if(bad){img.data[k]=229;img.data[k+1]=83+90*(1-v);img.data[k+2]=61+90*(1-v)}else{img.data[k]=242-242*v;img.data[k+1]=248-178*v;img.data[k+2]=244-184*v}img.data[k+3]=255}
  c.putImageData(img,0,0);if(mark){c.fillStyle='#fff';c.strokeStyle='#000';c.lineWidth=1;c.beginPath();c.arc(mark[0]*N,(1-mark[1])*N,3,0,7);c.fill();c.stroke()}}
 
 /* navigacija */
 const secs=[...document.querySelectorAll('.pg')];
-let parts=[];secs.forEach(s=>{let p=parts.find(q=>q.n===s.dataset.p);if(!p)parts.push(p={n:s.dataset.p,s:[]});p.s.push(s)});
+const parts=[];secs.forEach(s=>{let p=parts.find(q=>q.n===s.dataset.p);if(!p)parts.push(p={n:s.dataset.p,s:[]});p.s.push(s)});
 $('toc').innerHTML=parts.map(p=>`<div class="part">${p.n}</div>`+p.s.map(s=>`<a href="#${s.id}" data-id="${s.id}">${s.dataset.t}</a>`).join('')).join('');
-const DESC={Uvod:'Šta je IBA, atomi i uslov koji sve određuje.','GL operatori':'Skala od 17 operatora, laboratorija i tabela rezultata.','Ključni nalazi':'Drastični operatori, neutralnost, LHC i pseudo-logička agregacija.','Alternative i podaci':'Parametarske t-norme, Spearman i test na skupu Wine.','Primena i dalje':'Ideje za finansije i otvorena pitanja.'};
-$('map').innerHTML=parts.slice(1).map(p=>`<button data-go="${p.s[0].id}"><b>${p.n}</b><span>${DESC[p.n]}</span><span style="color:var(--mid);font-weight:600">${p.s.length} ${p.s.length>4?'sekcija':'sekcije'} →</span></button>`).join('');
+const DESC={Uvod:'IBA, atomi i uslov nenegativnosti','UGCD operatori':'Skala konjunktivnosti, laboratorija i rezultati provere','Ključni rezultati':'Drastični operatori, neutralnost jedinice, LHC, pseudologička agregacija','T-norme i podaci':'Parametarske familije i procena parametra na skupu Wine','Primena i pitanja':'Primena u finansijama i otvorena pitanja'};
+$('map').innerHTML=parts.slice(1).map(p=>`<button data-go="${p.s[0].id}"><b>${p.n}</b><span>${DESC[p.n]}</span><i>${p.s.length} ${p.s.length>4?'sekcija':'sekcije'} →</i></button>`).join('');
+const RES=[['2 / 17','Svih pet uslova GP ispunjavaju samo minimum (C) i proizvod (CP).','rezultati'],['1 ≤ α ≤ 5/4','Među UGCD operatorima nenegativne atome daju samo C, LHC i CP.','lab'],['t4 ⇏ t5','Standardni drastični proizvod ispunjava t1 do t4, a ne ispunjava t5.','drasticni'],['|e| = deficit','Odstupanje od neutralnosti jedinice jednako je deficitu jednog atoma.','neutralnost'],['LHC, n ≥ 2','LHC nije asocijativna, ali direktno zadat n-arni presek daje nenegativne atome.','lhc'],['7 / 17','Tačnu pseudologičku realizaciju ima sedam operatora, pet uz asocijativni GP.','pseudo'],['2,12%','Frankova t-norma ima najmanje prosečno odstupanje od LHC na intervalu M → Π.','tnorme'],['λ = 1 − ρ','Težina proizvoda u LHC određena je Spirmanovom korelacijom.','podaci']];
+$('res').innerHTML=RES.map((r,i)=>`<button data-go="${r[2]}"><span class="k">${i+1}</span><span class="f">${r[0]}</span><span class="s">${r[1]}</span><span class="g" aria-hidden="true">→</span></button>`).join('');
 const seen=new Set();let cur=-1;
 function go(id){const i=Math.max(0,secs.findIndex(s=>s.id===id));if(i===cur)return;cur=i;const s=secs[i];
  secs.forEach(x=>{x.hidden=x!==s;x.classList.remove('in')});
@@ -444,71 +459,60 @@ function go(id){const i=Math.max(0,secs.findIndex(s=>s.id===id));if(i===cur)retu
  seen.add(s.id);document.querySelectorAll('#toc a').forEach(a=>{if(a.dataset.id===s.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');a.classList.toggle('done',seen.has(a.dataset.id)&&a.dataset.id!==s.id)});
  $('prog').style.width=(100*(i+1)/secs.length)+'%';$('mtitle').textContent=s.dataset.t;
  const p=secs[i-1],n=secs[i+1];$('prev').disabled=!p;$('next').disabled=!n;if(p)$('prev').querySelector('b').textContent='← '+p.dataset.t;if(n)$('next').querySelector('b').textContent=n.dataset.t+' →';
- document.title=s.dataset.t+' · UGCD operatori u IBA';window.scrollTo({top:0,behavior:'instant'in window?'instant':'auto'});
+ document.title=s.dataset.t+' · UGCD operatori u IBA';window.scrollTo(0,0);
  $('side').classList.remove('open');$('menu').setAttribute('aria-expanded','false');
  if(location.hash.slice(1)!==s.id)history.replaceState(null,'','#'+s.id)}
 addEventListener('hashchange',()=>go(location.hash.slice(1)));
+document.querySelector('.brand').onclick=e=>{e.preventDefault();go('pregled')};
 $('toc').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();go(a.dataset.id)};
-$('map').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.go)};
+['map','res'].forEach(k=>$(k).onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.go)});
 $('prev').onclick=()=>go(secs[cur-1].id);$('next').onclick=()=>go(secs[cur+1].id);
 $('menu').onclick=()=>{const o=$('side').classList.toggle('open');$('menu').setAttribute('aria-expanded',o)};
 addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight'&&secs[cur+1])go(secs[cur+1].id);if(e.key==='ArrowLeft'&&secs[cur-1])go(secs[cur-1].id)});
 
-/* naslovni kvadrat */
-function heroSq(){const s=$('heroSq'),x=.62,y=.55,q=.37,S=400,ax=x*S;
- const h11=q/x*S,h01=(y-q)/(1-x)*S;
- s.innerHTML=`<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a5c4e"/><stop offset="1" stop-color="${DEEP}"/></linearGradient></defs>
- <rect x="0" y="${S-h11}" width="${ax-3}" height="${h11}" rx="10" fill="url(#g1)"/>
- <rect x="0" y="0" width="${ax-3}" height="${S-h11-3}" rx="10" fill="${MID}" opacity=".55"/>
- <rect x="${ax+3}" y="${S-h01}" width="${S-ax-3}" height="${h01}" rx="10" fill="${LIME}"/>
- <rect x="${ax+3}" y="0" width="${S-ax-3}" height="${S-h01-3}" rx="10" fill="#eef3f0"/>
- <g font-family="Inter Tight" font-weight="700" font-size="22"><text x="20" y="${S-24}" fill="#fff">A ∧ B</text><text x="20" y="34" fill="#fff">A ∧ ¬B</text><text x="${ax+20}" y="${S-24}" fill="${DEEP}">¬A ∧ B</text><text x="${ax+20}" y="34" fill="${MUTE}">¬A ∧ ¬B</text></g>`}
-
-/* pet uslova */
-const CND=[['t1','Komutativnost','T(x,y)=T(y,x)','Redosled argumenata nije bitan. Važi za svih 17 operatora.'],['t2','Asocijativnost','T(T(x,y),z)=T(x,T(y,z))','Grupisanje nije bitno, pa se presek više atributa računa dva po dva. Važi za šest operatora.'],['t3','Monotonost','y\\le y\'\\Rightarrow T(x,y)\\le T(x,y\')','Veći ulaz ne daje manji presek. Važi za sve operatore.'],['t4','Neutralni element','T(x,1)=x','Atribut sa vrednošću 1 ne menja presek. Važi samo za C, LHC i CP.'],['t5','Nenegativni atomi','p_{11},p_{10},p_{01},p_{00}\\ge 0','Uslov specifičan za IBA. Bez njega disjunkcija može da pređe 1. Važi samo za C, LHC i CP.']];
+/* uslovi */
+const CND=[['t1','Komutativnost','T(x,y)=T(y,x)','Vrednost ne zavisi od redosleda argumenata. Ispunjavaju ga svi UGCD operatori.'],['t2','Asocijativnost','T(T(x,y),z)=T(x,T(y,z))','Vrednost ne zavisi od grupisanja, pa se presek više atributa dobija ponavljanjem binarne operacije. Ispunjava ga šest operatora: CC, CP, C, D, DP i DD.'],['t3','Monotonost','y\\le y\'\\Rightarrow T(x,y)\\le T(x,y\')','Veća vrednost argumenta ne smanjuje vrednost operatora. Ispunjavaju ga svi UGCD operatori.'],['t4','Neutralnost jedinice','T(x,1)=x','Argument jednak jedinici ne menja vrednost drugog argumenta. Ispunjavaju ga C, LHC i CP.'],['t5','Nenegativnost atoma','p_{11},\\,p_{10},\\,p_{01},\\,p_{00}\\ge 0','Uslov specifičan za IBA. Bez njega vrednost disjunkcije može biti veća od jedan. Ispunjavaju ga C, LHC i CP.']];
 $('cond').innerHTML=CND.map((c,i)=>`<button data-i="${i}" aria-pressed="${i===4}"><b>${c[0]}</b><span>${c[1]}</span></button>`).join('');
-function cnd(i){const c=CND[i];$('cond').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));$('condD').innerHTML=`<h3>${c[0]} · ${c[1]}</h3><div style="font-size:19px;margin:10px 0">${tex(c[2],1)}</div><p>${c[3]}</p>`;$('condD').animate?.([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:350})}
+function cnd(i){const c=CND[i];$('cond').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));$('condD').innerHTML=`<h3>${c[0]} · ${c[1]}</h3><div style="font-size:19px;margin:10px 0;overflow-x:auto">${tex(c[2],1)}</div><p style="margin:0">${c[3]}</p>`;$('condD').animate?.([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:350})}
 $('cond').onclick=e=>{const b=e.target.closest('button');if(b)cnd(b.dataset.i)};
 
-/* mozaik atoma */
+/* mozaik */
 function mosaic(){const x=+$('mx').value,y=+$('my').value,q=+$('mq').value,S=400,ax=x*S,W=Math.max(0,x+y-1),M=Math.min(x,y);
  ['mx','my','mq'].forEach(k=>$(k+'v').textContent=fmt(+$(k).value,2));
- const P=[q,x-q,y-q,1-x-y+q],neg=P.some(v=>v<-1e-9),cl=v=>Math.max(0,Math.min(1,v));
- const h11=cl(q/x)*S,h01=cl((y-q)/(1-x))*S;
- const lab=(tx,ty,t,v,c)=>`<text x="${tx}" y="${ty}" font-family="Inter" font-size="15" font-weight="600" fill="${v<-1e-9?BAD:c}">${t} = ${fmt(v,2)}</text>`;
- $('mosaic').innerHTML=`<rect x="0" y="${S-h11}" width="${Math.max(0,ax-3)}" height="${h11}" rx="8" fill="${DEEP}" style="transition:all .3s"/>
- <rect x="0" y="0" width="${Math.max(0,ax-3)}" height="${Math.max(0,S-h11-3)}" rx="8" fill="${P[1]<-1e-9?BAD:MID}" opacity="${P[1]<-1e-9?.85:.55}"/>
- <rect x="${ax+3}" y="${S-h01}" width="${Math.max(0,S-ax-3)}" height="${h01}" rx="8" fill="${P[2]<-1e-9?BAD:LIME}"/>
- <rect x="${ax+3}" y="0" width="${Math.max(0,S-ax-3)}" height="${Math.max(0,S-h01-3)}" rx="8" fill="${P[3]<-1e-9?BAD:'#eef3f0'}"/>
- ${lab(12,S-14,'p₁₁',P[0],'#fff')}${lab(12,24,'p₁₀',P[1],'#fff')}${lab(ax+14,S-14,'p₀₁',P[2],DEEP)}${lab(ax+14,24,'p₀₀',P[3],MUTE)}`;
- verdict($('mver'),!neg,neg?`q je van intervala [${fmt(W,2)}, ${fmt(M,2)}]. Bar jedan atom je negativan i mozaik ne može da se nacrta.`:`q je u intervalu [${fmt(W,2)}, ${fmt(M,2)}]. Sve četiri mase su nenegativne i sabiraju se u 1.`)}
+ const P=[q,x-q,y-q,1-x-y+q],neg=P.some(v=>v<-1e-9),cl=v=>Math.max(0,Math.min(1,v)),h11=cl(q/x)*S,h01=cl((y-q)/(1-x))*S;
+ const lab=(rx,ry,rw,rh,t,v,c,top)=>rw>78&&rh>28?`<text x="${rx+12}" y="${top?ry+24:ry+rh-12}" font-family="Inter" font-size="15" font-weight="600" fill="${v<-1e-9?'#fff':c}">${t} = ${fmt(v,2)}</text>`:'';
+ const R=[[0,S-h11,ax-3,h11,DEEP,1],[0,0,ax-3,S-h11-3,P[1]<-1e-9?BAD:MID,P[1]<-1e-9?1:.55],[ax+3,S-h01,S-ax-3,h01,P[2]<-1e-9?BAD:LIME,1],[ax+3,0,S-ax-3,S-h01-3,P[3]<-1e-9?BAD:'#eef3f0',1]];
+ const L=['p₁₁','p₁₀','p₀₁','p₀₀'],C=['#fff','#fff',DEEP,MUTE];
+ $('mosaic').innerHTML=R.map(([rx,ry,rw,rh,f,o])=>`<rect x="${rx}" y="${ry}" width="${Math.max(0,rw)}" height="${Math.max(0,rh)}" rx="8" fill="${f}" opacity="${o}"/>`).join('')+R.map((r,i)=>lab(r[0],r[1],r[2],r[3],L[i],P[i],C[i],i%2===1)).join('');
+ const negs=L.map((l,i)=>[l,P[i]]).filter(([,v])=>v<-1e-9).map(([l,v])=>l+' = '+fmt(v,2)).join(', ');
+ verdict($('mver'),!neg,neg?`q je izvan intervala [${fmt(W,2)}, ${fmt(M,2)}]. Negativan atom: ${negs}.`:`q je u intervalu [${fmt(W,2)}, ${fmt(M,2)}]. Sve četiri mase su nenegativne.`)}
 ['mx','my','mq'].forEach(k=>$(k).addEventListener('input',mosaic));
-document.querySelector('#atomi .chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=+$('mx').value,y=+$('my').value;$('mq').value={W:Math.max(0,x+y-1),P:x*y,M:Math.min(x,y)}[b.dataset.k];mosaic()};
+$('mqc').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=+$('mx').value,y=+$('my').value;$('mq').value={W:Math.max(0,x+y-1),P:x*y,M:Math.min(x,y)}[b.dataset.k];mosaic()};
 
-/* pojas W–M */
+/* pojas */
 function band(){const s=$('band'),W=s.clientWidth,H=s.clientHeight;if(!W)return;const y=+$('uy').value;$('uyv').textContent=fmt(y,2);
  const l=40,r=14,t=12,b=34,X=v=>l+v*(W-l-r),Y=v=>t+(1-v)*(H-t-b),pts=f=>Array.from({length:101},(_,i)=>{const x=i/100;return X(x)+','+Y(f(x))}).join(' ');
  const Wf=x=>Math.max(0,x+y-1),Mf=x=>Math.min(x,y);
  let p=`<polygon points="${pts(Mf)} ${Array.from({length:101},(_,i)=>{const x=1-i/100;return X(x)+','+Y(Wf(x))}).join(' ')}" fill="${LIME}" opacity=".7"/>`;
  [0,.5,1].forEach(v=>p+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${LINE}"/><text x="${l-8}" y="${Y(v)+4}" font-size="13" fill="${MUTE}" text-anchor="end">${fmt(v,1)}</text><text x="${X(v)}" y="${H-12}" font-size="13" fill="${MUTE}" text-anchor="middle">${fmt(v,1)}</text>`);
  p+=`<polyline points="${pts(Mf)}" fill="none" stroke="${DEEP}" stroke-width="2.5"/><polyline points="${pts(Wf)}" fill="none" stroke="${MID}" stroke-width="2.5"/><polyline points="${pts(x=>x*y)}" fill="none" stroke="${BAD}" stroke-width="2" stroke-dasharray="5 4"/>`;
- p+=`<text x="${X(.97)}" y="${Y(y)-8}" font-size="13" font-weight="600" fill="${DEEP}" text-anchor="end">M = min</text><text x="${X(.97)}" y="${Y(Wf(.97))+18}" font-size="13" font-weight="600" fill="${MID}" text-anchor="end">W</text><text x="${X(.5)}" y="${Y(.5*y)+18}" font-size="13" fill="${BAD}">proizvod</text><text x="${W-r}" y="${H-12}" font-size="13" fill="${MUTE}" text-anchor="end">x</text>`;s.innerHTML=p}
+ const xm=Math.min(.9,y+.05);p+=`<text x="${X(xm)}" y="${Y(y)-8}" font-size="13" font-weight="600" fill="${DEEP}">M</text><text x="${X(.97)}" y="${Y(Wf(.97))+18}" font-size="13" font-weight="600" fill="${MID}" text-anchor="end">W</text><text x="${X(.6)}" y="${Y(.6*y)+18}" font-size="13" fill="${BAD}">proizvod</text><text x="${W-r}" y="${H-12}" font-size="13" fill="${MUTE}" text-anchor="end">x</text>`;s.innerHTML=p}
 $('uy').addEventListener('input',band);const roB=new ResizeObserver(band);roB.observe($('band'));
 
 /* skala */
 let selOp='LHC';
 function drawScale(){const el=$('scale'),W=el.clientWidth,H=el.clientHeight;if(!W)return;const m=26,X=a=>m+(a+1)/3*(W-2*m),y0=92,small=W<600;
- let s=`<rect x="${X(1)}" y="${y0-40}" width="${X(1.25)-X(1)}" height="80" rx="8" fill="${LIME}" opacity=".6"/><text x="${(X(1)+X(1.25))/2}" y="${y0-48}" font-size="13" fill="${'#3f6b12'}" text-anchor="middle" font-weight="600">dopustiv pojas</text><line x1="${m}" x2="${W-m}" y1="${y0}" y2="${y0}" stroke="${LINE}" stroke-width="4" stroke-linecap="round"/>`;
+ let s=`<rect x="${X(1)}" y="${y0-40}" width="${X(1.25)-X(1)}" height="80" rx="8" fill="${LIME}" opacity=".6"/><line x1="${m}" x2="${W-m}" y1="${y0}" y2="${y0}" stroke="${LINE}" stroke-width="4" stroke-linecap="round"/>`;
  [-1,-.5,0,.5,1,1.5,2].forEach(t=>{s+=`<text x="${X(t)}" y="${y0+62}" fill="${MUTE}" font-size="13" text-anchor="middle">${fmt(t,1)}</text>`});
  OPS.forEach((o,i)=>{const pass=o[4]==='+++++',lhc=o[0]==='LHC',c=pass||lhc?DEEP:BAD,sel=o[0]===selOp,xx=X((o[1]+o[2])/2),up=i%2===0;
   s+=`<g data-op="${o[0]}" style="cursor:pointer" tabindex="0" role="button" aria-label="${o[0]}, ${o[3]}">`;
-  if(o[1]!==o[2])s+=`<rect x="${X(o[1])}" y="${y0-6}" width="${X(o[2])-X(o[1])}" height="12" rx="6" fill="${c}" opacity="${sel?.95:.35}"/><rect x="${X(o[1])}" y="${y0-22}" width="${X(o[2])-X(o[1])}" height="44" fill="transparent"/>`;
+  if(o[1]!==o[2])s+=`<rect x="${X(o[1])}" y="${y0-6}" width="${X(o[2])-X(o[1])}" height="12" rx="6" fill="${c}" opacity="${sel?.95:.4}"/><rect x="${X(o[1])}" y="${y0-24}" width="${X(o[2])-X(o[1])}" height="48" fill="transparent"/>`;
   else s+=`<circle cx="${xx}" cy="${y0}" r="${sel?11:pass?9:7}" fill="${sel?c:'#fff'}" stroke="${c}" stroke-width="3"/><circle cx="${xx}" cy="${y0}" r="18" fill="transparent"/>`;
   if(!small||pass||lhc||sel||up)s+=`<text x="${xx}" y="${up?y0-22:y0+34}" fill="${sel?c:'#14201c'}" font-size="${sel?16:14}" font-weight="${sel||pass||lhc?700:500}" text-anchor="middle">${o[0]}</text>`;
   s+='</g>'});
- s+=`<text x="${m}" y="${H-4}" fill="${MUTE}" font-size="13">konjunktivnost α</text>`;el.innerHTML=s}
+ s+=`<text x="${m}" y="${H-4}" fill="${MUTE}" font-size="13">konjunktivnost α${small?'':' · osenčeno: dopustivi UGCD operatori'}</text>`;el.innerHTML=s}
 function opCard(n){selOp=n;const o=OPS.find(q=>q[0]===n);drawScale();
- $('opD').innerHTML=`<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline"><h3 style="margin:0">${o[0]} · ${o[3]}</h3><span class="note">α ${o[1]===o[2]?'= '+fmt(o[1],2):'∈ ('+fmt(o[1],2)+', '+fmt(o[2],2)+')'}</span></div>${FORM[o[0]]?`<div class="f">${tex(FORM[o[0]])}</div>`:'<div class="f note">dual odgovarajuće konjunkcije</div>'}<div class="badges">${[...o[4]].map((c,i)=>`<span class="${c==='+'?'y':'x'}">t${i+1} ${c}</span>`).join('')}</div><p style="margin:0">${WHY(o)}</p><p style="margin:10px 0 0"><button data-lab="${rep(o)}">Otvori u laboratoriji →</button></p>`;
+ $('opD').innerHTML=`<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline"><h3 style="margin:0">${o[0]} · ${o[3]}</h3><span class="note">α ${o[1]===o[2]?'= '+fmt(o[1],2):'∈ ('+fmt(o[1],2)+', '+fmt(o[2],2)+')'}</span></div><div class="f">${tex(FORM[o[0]])}</div><div class="badges">${[...o[4]].map((c,i)=>`<span class="${c==='+'?'y':'x'}">t${i+1} ${c}</span>`).join('')}</div><p style="margin:0">${WHY(o)}</p><p style="margin:12px 0 0"><button data-lab="${rep(o)}">Prikaži u laboratoriji atoma →</button></p>`;
  $('opD').animate?.([{opacity:.3},{opacity:1}],{duration:300})}
 $('scale').onclick=e=>{const g=e.target.closest('[data-op]');if(g)opCard(g.dataset.op)};
 $('scale').onkeydown=e=>{const g=e.target.closest('[data-op]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();opCard(g.dataset.op)}};
@@ -516,7 +520,7 @@ $('opD').onclick=e=>{const b=e.target.closest('[data-lab]');if(b){$('al').value=
 const roS=new ResizeObserver(drawScale);roS.observe($('scale'));
 
 /* laboratorija */
-const chips=$('chips');chips.innerHTML=OPS.map(o=>`<button data-a="${rep(o)}">${o[0]}</button>`).join('');
+const chips=$('chips');chips.innerHTML=OPS.map(o=>`<button data-a="${rep(o)}" title="${o[3]}">${o[0]}</button>`).join('');
 chips.onclick=e=>{const b=e.target.closest('button');if(!b)return;$('al').value=b.dataset.a;lab()};
 function lab(){const a=+$('al').value,x=+$('xs').value,y=+$('ys').value,o=opOf(a),q=T(a,x,y),W=Math.max(0,x+y-1),M=Math.min(x,y);
  $('alv').textContent=fmt(a,3);$('opn').textContent=o[0]+', '+o[3];$('xv').textContent=fmt(x,2);$('yv').textContent=fmt(y,2);
@@ -525,28 +529,32 @@ function lab(){const a=+$('al').value,x=+$('xs').value,y=+$('ys').value,o=opOf(a
  $('iv').innerHTML=bar('W',W,0,1,'#9fb3ab')+bar('q',q,0,1,(q<W-1e-9||q>M+1e-9)?BAD:OK)+bar('M',M,0,1,'#9fb3ab');
  const A=[['p₁₁ = q',q],['p₁₀ = x − q',x-q],['p₀₁ = y − q',y-q],['p₀₀',1-x-y+q]];
  $('atoms').innerHTML=A.map(([l,v])=>bar(l,v,-1,1,v<-1e-9?BAD:OK)).join('')+bar('A ∨ B',x+y-q,-1,1.6,x+y-q>1+1e-9?BAD:MID);
- const neg=A.some(([,v])=>v<-1e-9);verdict($('ver'),!neg,neg?'Bar jedan atom je negativan, t5 ne važi na ovom paru.':'Svi atomi su nenegativni na ovom paru. t5 zahteva isto za svaki par, pogledajte kartu.');
- $('stat').innerHTML='<tr>'+['t1','t2','t3','t4','t5'].map(h=>`<th>${h}</th>`).join('')+'</tr><tr>'+[...o[4]].map(c=>`<td class="${c==='+'?'y':'x'}">${c}</td>`).join('')+'</tr>';
+ const neg=A.some(([,v])=>v<-1e-9);verdict($('ver'),!neg,neg?'Bar jedan atom je negativan. Uslov t5 nije ispunjen za ovaj par.':'Svi atomi su nenegativni za ovaj par. Uslov t5 zahteva isto za svaki par, što prikazuje mapa.');
+ $('stat').innerHTML='<tr>'+['t1','t2','t3','t4','t5'].map(h=>`<th style="text-align:center">${h}</th>`).join('')+'</tr><tr>'+[...o[4]].map(c=>`<td class="${c==='+'?'y':'x'}">${c}</td>`).join('')+'</tr>';
  heat($('hm'),(u,v)=>{const t=T(a,u,v);return[t,t<Math.max(0,u+v-1)-1e-9||t>Math.min(u,v)+1e-9]},[x,y])}
 ['al','xs','ys'].forEach(i=>$(i).addEventListener('input',lab));
+const hm=$('hm'),hmt=$('hmt'),uv=e=>{const R=hm.getBoundingClientRect();return[Math.max(0,Math.min(1,(e.clientX-R.left)/R.width)),Math.max(0,Math.min(1,1-(e.clientY-R.top)/R.height)),e.clientX-R.left,e.clientY-R.top]};
+hm.addEventListener('pointermove',e=>{const[u,v,px,py]=uv(e),a=+$('al').value,t=T(a,u,v),bad=t<Math.max(0,u+v-1)-1e-9||t>Math.min(u,v)+1e-9;hmt.textContent=`x = ${fmt(u,2)}, y = ${fmt(v,2)}, T = ${fmt(t,3)}${bad?', nedopustivo':''}`;hmt.style.left=Math.max(0,Math.min(px+12,hm.clientWidth-200))+'px';hmt.style.top=(py+14)+'px';hmt.style.opacity=1});
+hm.addEventListener('pointerleave',()=>hmt.style.opacity=0);
+hm.addEventListener('click',e=>{const[u,v]=uv(e);$('xs').value=u.toFixed(2);$('ys').value=v.toFixed(2);lab()});
 
 /* tabela */
-const FL=[['Svi',()=>1],['Asocijativni',s=>s[1]==='+'],['Prolaze t4',s=>s[3]==='+'],['Prolaze t5',s=>s[4]==='+'],['Prolaze sve',s=>s==='+++++']];
+const FL=[['Svi',()=>1],['Asocijativni',s=>s[1]==='+'],['Ispunjavaju t4',s=>s[3]==='+'],['Ispunjavaju t5',s=>s[4]==='+'],['Ispunjavaju sve',s=>s==='+++++']];
 $('filt').innerHTML=FL.map((f,i)=>`<button data-f="${i}" aria-pressed="${i===0}">${f[0]}</button>`).join('');
-function t17(fi=0){const rows=[...OPS.map(o=>[o[0],o[3],o[1]===o[2]?fmt(o[1],2):`(${fmt(o[1],2)}, ${fmt(o[2],2)})`,o[4]]),['T_D','standardni drastični proizvod',fmt(2,2),'++++−']].filter(r=>FL[fi][1](r[3]));
+function t17(fi=0){const rows=[...OPS.map(o=>[o[0],o[3],o[1]===o[2]?fmt(o[1],2):`(${fmt(o[1],2)}, ${fmt(o[2],2)})`,o[4]]),['T_D','standardni drastični proizvod (izvan UGCD)',fmt(2,2),'++++−']].filter(r=>FL[fi][1](r[3]));
  $('filt').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f==fi));
- $('t17').innerHTML='<tr><th>Oznaka</th><th>Naziv</th><th class="n">α</th><th>t1</th><th>t2</th><th>t3</th><th>t4</th><th>t5</th><th>Svi</th></tr>'+rows.map((r,i)=>`<tr style="animation:fade .35s ${i*.025}s both"><td><i>${r[0]}</i></td><td>${r[1]}</td><td class="n">${r[2]}</td>${[...r[3]].map(c=>`<td class="${c==='+'?'y':'x'}">${c}</td>`).join('')}<td>${r[3]==='+++++'?'<b>da</b>':'ne'}</td></tr>`).join('')}
+ $('t17').innerHTML='<tr><th>Oznaka</th><th>Naziv</th><th class="n">α</th><th style="text-align:center">t1</th><th style="text-align:center">t2</th><th style="text-align:center">t3</th><th style="text-align:center">t4</th><th style="text-align:center">t5</th><th>Svi</th></tr>'+rows.map((r,i)=>`<tr style="animation:fade .35s ${i*.025}s both"><td><i>${r[0]}</i></td><td>${r[1]}</td><td class="n">${r[2]}</td>${[...r[3]].map(c=>`<td class="${c==='+'?'y':'x'}">${c}</td>`).join('')}<td>${r[3]==='+++++'?'<b>da</b>':'ne'}</td></tr>`).join('')}
 $('filt').onclick=e=>{const b=e.target.closest('button');if(b)t17(+b.dataset.f)};
 
 /* drastični */
 let dMode='cc';
-function dras(){const x=+$('dx').value;$('dxv').textContent=fmt(x,2);const cc=dMode==='cc',q=cc?(x*x>=1?1:0):0,e1=cc?0:x;
+function dras(){const x=+$('dx').value;$('dxv').textContent=fmt(x,2);const cc=dMode==='cc';
  $('dsw').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===dMode));
- const s=cc?'+++−−':'++++−';$('dst').innerHTML='<tr>'+['t1','t2','t3','t4','t5'].map(h=>`<th>${h}</th>`).join('')+'</tr><tr>'+[...s].map(c=>`<td class="${c==='+'?'y':'x'}">${c}</td>`).join('')+'</tr>';
- $('dtxt').innerHTML=cc?`Na paru (${fmt(x,2)}, 1): CC = 0, a treba ${fmt(x,2)}. Neutralnost jedinice pada, pa pada i t5.`:`Na paru (${fmt(x,2)}, 1): T_D = ${fmt(e1,2)}. Neutralnost jedinice važi, ali t5 ipak pada.`;
- const A=[['p₁₁',q],['p₁₀',x-q],['p₀₁',x-q],['p₀₀',1-2*x+q]];
- $('dat').innerHTML=`<div class="note">Atomi za x = y = ${fmt(x,2)}, presek q = ${fmt(q,0)}</div>`+A.map(([l,v])=>bar(l,v,-1,1,v<-1e-9?BAD:OK)).join('')+bar('A ∨ B',2*x-q,0,2,2*x-q>1+1e-9?BAD:MID);
- const neg=A.some(([,v])=>v<-1e-9);verdict($('dver'),!neg,neg?`Atom p₀₀ = ${fmt(1-2*x+q,2)} i disjunkcija ${fmt(2*x-q,2)}. t4 ne povlači t5.`:'Za x ≤ 0,5 atomi su ovde nenegativni. Pomerite x iznad 0,5.')}
+ const s=cc?'+++−−':'++++−';$('dst').innerHTML='<tr>'+['t1','t2','t3','t4','t5'].map(h=>`<th style="text-align:center">${h}</th>`).join('')+'</tr><tr>'+[...s].map(c=>`<td class="${c==='+'?'y':'x'}">${c}</td>`).join('')+'</tr>';
+ $('dtxt').textContent=cc?`Na paru (${fmt(x,2)}, 1) važi CC = 0, a ne ${fmt(x,2)}. Uslov t4 nije ispunjen, pa ni t5.`:`Na paru (${fmt(x,2)}, 1) važi T_D = ${fmt(x,2)}. Uslov t4 je ispunjen, ali t5 nije.`;
+ const A=[['p₁₁',0],['p₁₀',x],['p₀₁',x],['p₀₀',1-2*x]];
+ $('dat').innerHTML=`<div class="note">Atomi za x = y = ${fmt(x,2)}. Oba operatora daju q = 0.</div>`+A.map(([l,v])=>bar(l,v,-1,1,v<-1e-9?BAD:OK)).join('')+bar('A ∨ B',2*x,0,2,2*x>1+1e-9?BAD:MID);
+ const neg=1-2*x<-1e-9;verdict($('dver'),!neg,neg?`p₀₀ = ${fmt(1-2*x,2)} < 0, a vrednost disjunkcije je ${fmt(2*x,2)} > 1.`:'Za x + y ≤ 1 atomi su nenegativni. Negativan atom javlja se za x + y > 1.')}
 $('dsw').onclick=e=>{const b=e.target.closest('button');if(b){dMode=b.dataset.d;dras()}};$('dx').addEventListener('input',dras);
 
 /* neutralnost */
@@ -557,10 +565,11 @@ function drawE(hv){const s=$('ech'),W=s.clientWidth,H=s.clientHeight;if(!W)retur
  [-1,-.5,0,.5,1,1.5,2].forEach(a=>{if(W<520&&(a*2)%2)return;p+=`<text x="${X(a)}" y="${H-b+20}" font-size="13" fill="${MUTE}" text-anchor="middle">${fmt(a,1)}</text>`});
  p+=`<polyline fill="none" stroke="${DEEP}" stroke-width="2.6" points="${Eg.map(([a,v])=>X(a)+','+Y(v)).join(' ')}"/><line x1="${X(.5)}" y1="${Y(.25)}" x2="${X(1)}" y2="${Y(0)}" stroke="${BAD}" stroke-width="2" stroke-dasharray="6 4"/>`;
  p+=`<text x="${(X(1)+X(1.25))/2}" y="${Y(.93)}" font-size="13" font-weight="600" fill="#3f6b12" text-anchor="middle">E = 0</text><text x="${W-r}" y="${H-4}" font-size="13" fill="${MUTE}" text-anchor="end">konjunktivnost α</text>`;
- if(hv){const [a,v]=hv;p+=`<line x1="${X(a)}" x2="${X(a)}" y1="${t}" y2="${H-b}" stroke="${MUTE}" stroke-dasharray="3 3"/><circle cx="${X(a)}" cy="${Y(v)}" r="6" fill="${DEEP}" stroke="#fff" stroke-width="2"/>`}
- p+=`<rect x="${l}" y="${t}" width="${W-l-r}" height="${H-t-b}" fill="transparent" id="eHit"/>`;s.innerHTML=p}
-$('ech').addEventListener('pointermove',e=>{const s=$('ech'),R=s.getBoundingClientRect(),l=44,r=14,a=Math.max(-1,Math.min(2,(e.clientX-R.left-l)/(R.width-l-r)*3-1)),pt=Eg[Math.round((a+1)*100)];if(!pt)return;drawE(pt);const o=opOf(pt[0]);
- $('eTip').innerHTML=`<b>α = ${fmt(pt[0],2)}</b> · ${o[0]}, ${o[3]}<br>Najveće odstupanje E = ${fmt(pt[1],3)}. ${pt[1]<1e-6?'Operator ima neutralnu jedinicu.':'Toliko je negativan jedan atom na nekom paru (x, 1).'}`});
+ if(hv){const[a,v]=hv;p+=`<line x1="${X(a)}" x2="${X(a)}" y1="${t}" y2="${H-b}" stroke="${MUTE}" stroke-dasharray="3 3"/><circle cx="${X(a)}" cy="${Y(v)}" r="6" fill="${DEEP}" stroke="#fff" stroke-width="2"/>`}
+ p+=`<rect x="${l}" y="${t}" width="${W-l-r}" height="${H-t-b}" fill="transparent" style="cursor:crosshair"/>`;s.innerHTML=p}
+$('ech').addEventListener('pointermove',e=>{const R=$('ech').getBoundingClientRect(),a=Math.max(-1,Math.min(2,(e.clientX-R.left-44)/(R.width-58)*3-1)),pt=Eg[Math.round((a+1)*100)];if(!pt)return;drawE(pt);const o=opOf(pt[0]);
+ $('eTip').innerHTML=`<b>α = ${fmt(pt[0],2)}</b>, ${o[0]} (${o[3]})<br>E(α) = ${fmt(pt[1],3)}. ${pt[1]<1e-6?'Operator ima neutralnu jedinicu.':'Za neki par (x, 1) jedan atom je negativan približno za ovu vrednost.'}`});
+$('ech').addEventListener('pointerleave',()=>drawE());
 const roE=new ResizeObserver(()=>drawE());roE.observe($('ech'));
 
 /* tri atributa */
@@ -573,13 +582,13 @@ function lhcSec(){const w=+$('lm').value,a=+$('a3').value,b=+$('b3').value,c=+$(
  $('mdl').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===mdl));
  const pr=xs=>xs.reduce((p,t)=>p*t,1),F=mdl==='lhc'?xs=>(1-w)*Math.min(...xs)+w*pr(xs):xs=>(1-w)*pr(xs)+w*Math.max(0,xs.reduce((p,t)=>p+t,0)-(xs.length-1));
  const R=atoms3(F,a,b,c);$('atoms3').innerHTML=R.map(([n,v])=>bar('p'+n,v,-.6,1,v<-1e-9?BAD:OK)).join('');
- const neg=R.some(([,v])=>v<-1e-9);verdict($('v3'),!neg,neg?'Negativan atom: model nije dopustiv za tri atributa u ovoj tački.':'Svih osam atoma je nenegativno u ovoj tački.');
+ const neg=R.some(([,v])=>v<-1e-9);verdict($('v3'),!neg,neg?'Negativan atom: presek nije dopustiv za tri atributa u ovoj tački.':'Svih osam atoma je nenegativno u ovoj tački.');
  const H=(u,v)=>(1-w)*Math.min(u,v)+w*u*v,hL=H(H(.25,.5),.5),hR=H(.25,H(.5,.5));
- $('assoc').innerHTML=mdl==='lhc'?`Grupisanja na (¼, ½, ½): ${fmt(hL,4)} i ${fmt(hR,4)}. Razlika ${fmt(hR-hL,4)} = λ(1−λ)/8. Direktna vrednost: ${fmt(F([.25,.5,.5]),4)}.`:`Prazan atom u (½, ½, ½): (1 − 5μ)/8 = ${fmt((1-5*w)/8,4)}.`}
+ $('assoc').textContent=mdl==='lhc'?`Grupisanja trojke (1/4, 1/2, 1/2) daju ${fmt(hL,4)} i ${fmt(hR,4)}. Razlika ${fmt(hR-hL,4)} jednaka je λ(1 − λ)/8. Direktno zadat presek iznosi ${fmt(F([.25,.5,.5]),4)}.`:`Prazan atom u tački (1/2, 1/2, 1/2) iznosi (1 − 5μ)/8 = ${fmt((1-5*w)/8,4)}.`}
 ['lm','a3','b3','c3'].forEach(i=>$(i).addEventListener('input',lhcSec));
 $('mdl').onclick=e=>{const b=e.target.closest('button');if(b){mdl=b.dataset.m;lhcSec()}};
 
-/* pseudo-logička */
+/* pseudologička */
 const TG=OPS.filter(o=>o[0]!=='CC'&&o[0]!=='DD');$('tg').innerHTML=TG.map(o=>`<option value="${rep(o)}">${o[0]}, ${o[3]}</option>`).join('');
 const PRE=[['C',[0,0,0,1],'min',1],['CP',[0,0,0,1],'prod',1.25],['D',[0,1,1,1],'min',0],['DP',[0,1,1,1],'prod',-.25],['A',[0,.5,.5,1],'prod',.5],['LHC',[0,0,0,1],'lhc',1.125],['LHD',[0,1,1,1],'lhc',-.125],['TC',[0,0,0,1],'prod',.75]];
 $('pre').innerHTML=PRE.map((p,i)=>`<button data-i="${i}">${p[0]}</button>`).join('');
@@ -589,7 +598,7 @@ function pseudo(){const m=['m00','m10','m01','m11'].map(k=>+$(k).value),l=+$('pl
  const q=(x,y)=>g==='min'?Math.min(x,y):g==='prod'?x*y:(1-l)*Math.min(x,y)+l*x*y,D=m[3]-m[2]-m[1]+m[0],G=(x,y)=>m[0]+(m[2]-m[0])*x+(m[1]-m[0])*y+D*q(x,y);
  let mx=0;for(let i=0;i<=40;i++)for(let j=0;j<=40;j++){const x=i/40,y=j/40;mx=Math.max(mx,Math.abs(G(x,y)-T(a,x,y)))}
  heat($('gm'),(x,y)=>[G(x,y),false]);heat($('dm'),(x,y)=>{const d=Math.abs(G(x,y)-T(a,x,y));return[d,d>1e-6]});
- verdict($('pv'),mx<1e-9,mx<1e-9?'Tačna realizacija: G se poklapa sa ciljnim operatorom na celom kvadratu.':`Nema poklapanja: najveća razlika ${fmt(mx)}.`)}
+ verdict($('pv'),mx<1e-9,mx<1e-9?'Tačna realizacija: G je jednaka ciljnom operatoru na celom kvadratu.':`Nema tačne realizacije: najveća razlika iznosi ${fmt(mx)}.`)}
 ['m00','m10','m01','m11','pl','gp','tg'].forEach(i=>$(i).addEventListener('input',pseudo));
 
 /* Frank */
@@ -600,7 +609,7 @@ function frankFor(target,N){const k=target.toFixed(4)+N;if(fCache.has(k))return 
 function fam(){const sv=$('fc'),W=sv.clientWidth,H=sv.clientHeight,l=+$('fl').value,N=80;$('flv').textContent=fmt(l,3);$('fav').textContent=fmt(1+l/4,4);
  const aL=gridAlpha((x,y)=>(1-l)*Math.min(x,y)+l*x*y,N),s=frankFor(aL,N);let d=0,b=0,mx=0;
  for(let i=0;i<N;i++)for(let j=0;j<N;j++){const x=(i+.5)/N,y=(j+.5)/N,h=(1-l)*Math.min(x,y)+l*x*y,f=frank(s,x,y);d+=Math.abs(f-h);b+=h;mx=Math.max(mx,Math.abs(f-h))}
- $('ft').innerHTML=`<tr><td>Frankov parametar s</td><td class="n">${s<1e-3?s.toExponential(2).replace('.',','):fmt(s,4)}</td></tr><tr><td>δrel na mreži</td><td class="n">${fmt(100*d/b,2)}%</td></tr><tr><td>Najveća razlika</td><td class="n">${fmt(mx,4)}</td></tr>`;
+ $('ft').innerHTML=`<tr><td>Parametar Frankove t-norme s</td><td class="n">${s<1e-3?s.toExponential(2).replace('.',','):fmt(s,4)}</td></tr><tr><td>δrel na mreži</td><td class="n">${fmt(100*d/b,2)}%</td></tr><tr><td>Najveća apsolutna razlika</td><td class="n">${fmt(mx,4)}</td></tr>`;
  if(!W)return;const L=40,R=12,Tp=12,B=34,X=v=>L+v*(W-L-R),Y=v=>Tp+(1-v/.6)*(H-Tp-B),y0=.6;
  const line=(f,c,w,dash)=>`<polyline fill="none" stroke="${c}" stroke-width="${w}" ${dash?'stroke-dasharray="5 4"':''} points="${Array.from({length:101},(_,i)=>{const x=i/100;return X(x)+','+Y(f(x))}).join(' ')}"/>`;
  let p='';[0,.2,.4,.6].forEach(v=>p+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${LINE}"/><text x="${L-6}" y="${Y(v)+4}" font-size="13" fill="${MUTE}" text-anchor="end">${fmt(v,1)}</text>`);
@@ -608,14 +617,18 @@ function fam(){const sv=$('fc'),W=sv.clientWidth,H=sv.clientHeight,l=+$('fl').va
  p+=line(x=>Math.min(x,y0),'#9fb3ab',1.5,1)+line(x=>x*y0,'#9fb3ab',1.5,1)+line(x=>(1-l)*Math.min(x,y0)+l*x*y0,DEEP,2.8)+line(x=>frank(s,x,y0),BAD,2.4);
  sv.innerHTML=p}
 $('fl').addEventListener('input',fam);const roF=new ResizeObserver(fam);roF.observe($('fc'));
-$('ttabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('ttabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));['t1','t2','t3'].forEach(t=>$(t).hidden=t!==b.dataset.t)};
+$('ttabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('ttabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));['t1','t2','t3','t4'].forEach(t=>$(t).hidden=t!==b.dataset.t)};
+const T12=[['Interval M → Π'],['Frankova','2,12','3,17','7,54','0','nije pronađen'],['Acel-Alsina','2,23','3,30','7,89','0','nije pronađen'],['Hamaherova*','1,96','3,94','6,52','0','nije pronađen'],['Švajcer-Sklarova','2,77','4,18','9,81','0','nije pronađen'],['Dombijeva','4,22','8,57','14,19','0,133','pronađen'],['Jagerova','7,94','12,89','26,72','0','pronađen'],['Major-Torensova','13,79','20,73','46,51','0','pronađen'],
+ ['Interval Π → W'],['Frankova','3,12','5,00','7,54','0','pronađen'],['Švajcer-Sklarova','4,41','7,18','10,76','0','pronađen'],['Sugeno-Veberova','6,09','9,37','15,09','0','pronađen'],['Hamaherova','7,80','21,90','17,70','0,365','pronađen'],['Acel-Alsina','9,79','24,67','22,40','0,355','pronađen'],['Jagerova','10,90','14,11','28,27','0','pronađen'],['Major-Torensova','14,90','20,99','39,04','0','pronađen'],['Dombijeva','23,72','45,12','56,19','0,348','pronađen'],
+ ['Interval W → D'],['Acel-Alsina','48,76','156,3','15,65','0,5','binarni kontraprimer'],['Dombijeva','44,76','58,0','21,54','0,5','binarni kontraprimer'],['Hamaherova','51,14','125,6','17,93','0,5','binarni kontraprimer'],['Jagerova','70,45','186,8','20,69','0,5','binarni kontraprimer'],['Sugeno-Veberova','78,90','190,0','24,01','0,5','binarni kontraprimer'],['Švajcer-Sklarova','88,51','193,7','27,58','0,5','binarni kontraprimer']];
+$('t12').innerHTML='<tr><th>Familija</th><th class="n">δrel, prosek (%)</th><th class="n">δrel, maks. (%)</th><th class="n">δint, prosek (%)</th><th class="n">Najveći udeo T &lt; W</th><th>Negativan atom za n &gt; 2</th></tr>'+T12.map(r=>r.length===1?`<tr class="grp"><td colspan="6">${r[0]}</td></tr>`:`<tr><td>${r[0]}</td>${r.slice(1,5).map(v=>`<td class="n">${v}</td>`).join('')}<td>${r[5]}</td></tr>`).join('');
 
 /* Wine */
-const WD=[['Minimum','reper',12.53,20.63],['Proizvod','reper',4.53,7.92],['LHC','korelacija',5.07,null],['LHC','preseci',4.73,null],['Frank','korelacija',4.77,5.37],['Frank','preseci',4.79,5.34],['Schweizer-Sklar','korelacija',4.62,5.64],['Schweizer-Sklar','preseci',4.60,5.62]];
+const WD=[['Minimum','referentni',12.53,20.63],['Proizvod','referentni',4.53,7.92],['LHC','iz korelacije',5.07,null],['LHC','iz preseka',4.73,null],['Frankova','iz korelacije',4.77,5.37],['Frankova','iz preseka',4.79,5.34],['Švajcer-Sklarova','iz korelacije',4.62,5.64],['Švajcer-Sklarova','iz preseka',4.60,5.62]];
 function wine(k){$('wsw').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w==k));
  const rows=WD.filter(r=>r[2+k]!=null).sort((a,b)=>a[2+k]-b[2+k]),best=rows[0][2+k];
- $('wcap').textContent=(k?'31 par sa negativnom':'47 parova sa nenegativnom')+' korelacijom · MAE ×100, manje je bolje';
- $('wbar').innerHTML=rows.map(r=>`<div class="r" style="grid-template-columns:11em minmax(0,1fr) 3.5em"><span>${r[0]}<br><span class="note">${r[1]}</span></span><div class="t"><div class="b" style="left:0;width:${r[2+k]/21*100}%;background:${r[2+k]===best?DEEP:'#9fb3ab'}"></div></div><span class="v">${fmt(r[2+k],2)}</span></div>`).join('')}
+ $('wcap').textContent=(k?'31 par sa negativnom':'47 parova sa nenegativnom')+' korelacijom. MAE u procentnim poenima, manja vrednost je bolja.';
+ $('wbar').innerHTML=rows.map(r=>`<div class="r" style="grid-template-columns:minmax(8em,11em) minmax(0,1fr) 3.5em"><span>${r[0]}<br><span class="note">${r[1]}</span></span><div class="t"><div class="b" style="left:0;width:${r[2+k]/21*100}%;background:${r[2+k]===best?DEEP:'#9fb3ab'}"></div></div><span class="v">${fmt(r[2+k],2)}</span></div>`).join('')}
 $('wsw').onclick=e=>{const b=e.target.closest('button');if(b)wine(+b.dataset.w)};
 
 /* finansije */
@@ -624,11 +637,11 @@ function rhoFrank(r){if(r<=0)return 1;if(r>=.999)return 1e-12;let lo=-45,hi=-1e-
 const rfC=new Map();
 function fin(){const r=+$('rho').value,q=+$('qq').value,l=1-r;$('rhov').textContent=fmt(r,2);$('qqv').textContent=fmt(q,2);
  const k=r.toFixed(2);if(!rfC.has(k))rfC.set(k,rhoFrank(r));const s=rfC.get(k);
- const M=[['nezavisnost',q*q],['LHC, λ = '+fmt(l,2),q-l*(q-q*q)],['Frank',r<=0?q*q:frank(s,q,q)],['potpuna zavisnost',q]];
+ const M=[['proizvod',q*q],['LHC, λ = '+fmt(l,2),q-l*(q-q*q)],['Frankova',r<=0?q*q:frank(s,q,q)],['minimum',q]];
  $('fin').innerHTML=M.map(([n,v])=>bar(n,v,0,.5,DEEP)).join('');$('fin2').innerHTML=M.map(([n,v])=>bar(n,v/q,0,1,BAD)).join('')}
 ['rho','qq'].forEach(i=>$(i).addEventListener('input',fin));
 
-heroSq();cnd(4);mosaic();t17();lab();dras();lhcSec();$('tg').value='0.5';pseudo();wine(0);fin();
+cnd(4);mosaic();t17();lab();dras();lhcSec();$('tg').value='0.5';pseudo();wine(0);fin();
 go(location.hash.slice(1)||'pregled');
 const kmAll=()=>{km(document.body);cnd(4);opCard(selOp)};
 if(document.readyState==='complete')kmAll();else addEventListener('load',kmAll);
