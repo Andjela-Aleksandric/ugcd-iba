@@ -123,7 +123,7 @@ main{margin-left:var(--side);min-height:100vh;display:flex;flex-direction:column
   <p class="lead">Ispituje se koji od 17 operatora uniformne gradirane konjunkcije i disjunkcije (UGCD) ispunjavaju uslove generalizovanog proizvoda (GP) u IBA, koji se mogu tačno predstaviti pseudologičkom agregacijom i koja parametarska t-norma najbolje aproksimira nisku hiperkonjunkciju.</p>
  </header>
  <div class="three">
-  <div class="card lift"><h3>Istraživačko pitanje</h3><p>Koji UGCD operatori (Dujmović, 2025) ispunjavaju pet uslova GP (Milošević, 2017), i pod kojim uslovima se GP može izabrati iz gradirane logike?</p></div>
+  <div class="card lift"><h3>Istraživačko pitanje</h3><p>Koji UGCD operatori ispunjavaju pet uslova GP, i pod kojim uslovima se GP može izabrati iz gradirane logike?</p></div>
   <div class="card lift"><h3>Pristup</h3><p>Dokaz ili kontraprimer za svaki operator i uslov, analiza pseudologičke agregacije, numeričko poređenje osam familija t-normi i test na skupu <i>Wine</i>.</p></div>
   <div class="card lift"><h3>Zaključak</h3><p>Svih pet uslova ispunjavaju samo minimum i proizvod. Niska hiperkonjunkcija je dopustiv GP na celom intervalu između njih ako se odustane od asocijativnosti.</p></div>
  </div>
@@ -136,7 +136,7 @@ main{margin-left:var(--side);min-height:100vh;display:flex;flex-direction:column
 <section class="pg" id="pitanje" data-t="Polazno pitanje" data-p="Uvod" hidden>
  <header class="hd"><div class="eye">Uvod <b>1 od 3</b></div>
  <h2>Može li operator gradirane logike da bude generalizovani proizvod?</h2>
- <p class="lead">U IBA se logički izraz najpre svodi na generalizovani Bulov polinom, a zatim se računa pomoću jedne operacije, generalizovanog proizvoda (Milošević, 2017). Gradirana logika (GL) nudi kontinuum operatora uređenih po konjunktivnosti (Dujmović, 2025).</p></header>
+ <p class="lead">U IBA se logički izraz najpre svodi na generalizovani Bulov polinom, a zatim se računa pomoću jedne operacije, generalizovanog proizvoda. Gradirana logika (GL) nudi kontinuum operatora uređenih po konjunktivnosti.</p></header>
  <style>.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 30px}.steps b.n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--deep);color:#fff;font-size:14px;margin-bottom:10px}.cond{display:grid;gap:8px}.cond button{display:grid;grid-template-columns:3em 1fr;text-align:left;gap:10px;align-items:center;padding:10px 12px}.cond button[aria-pressed=true]{border-color:var(--deep);background:var(--okbg)}@media(max-width:800px){.steps{grid-template-columns:minmax(0,1fr)}}</style>
  <div class="steps">
   <div class="card lift"><b class="n">1</b><h3>Strukturni nivo</h3><p class="note" style="margin:0">Izraz se svodi na generalizovani Bulov polinom. Na ovom nivou važe svi zakoni Bulove algebre.</p></div>
@@ -144,7 +144,7 @@ main{margin-left:var(--side);min-height:100vh;display:flex;flex-direction:column
   <div class="card lift"><b class="n">3</b><h3>Kandidati iz GL</h3><p class="note" style="margin:0">UGCD familija obuhvata 17 operatora sa konjunktivnošću \(\alpha\) od −1 do 2.</p></div>
  </div>
  <div class="grid2">
-  <div><h3>Uslovi generalizovanog proizvoda</h3><p class="note">Definicija 25 (Milošević, 2017). Izaberite uslov.</p><div class="cond" id="cond"></div></div>
+  <div><h3>Uslovi generalizovanog proizvoda</h3><p class="note">Izaberite uslov.</p><div class="cond" id="cond"></div></div>
   <div class="card soft" id="condD" aria-live="polite"></div>
  </div>
 </section>
@@ -171,7 +171,7 @@ main{margin-left:var(--side);min-height:100vh;display:flex;flex-direction:column
 <section class="pg" id="uslov" data-t="Uslov nenegativnosti" data-p="Uvod" hidden>
  <header class="hd"><div class="eye">Uvod <b>3 od 3</b></div>
  <h2>Uslov t5 svodi se na interval između Lukašijevičeve t-norme i minimuma</h2>
- <p class="lead">Četiri nejednakosti iz t5 ekvivalentne su jednoj dvostranoj nejednakosti (Milošević, 2017).</p></header>
+ <p class="lead">Četiri nejednakosti iz t5 ekvivalentne su jednoj dvostranoj nejednakosti.</p></header>
  <p>\[W(x,y)=\max(0,\,x+y-1)\;\le\;x\otimes y\;\le\;\min(x,y)=M(x,y)\]</p>
  <div class="grid2">
   <div>
@@ -188,7 +188,7 @@ main{margin-left:var(--side);min-height:100vh;display:flex;flex-direction:column
 <section class="pg" id="skala" data-t="Skala konjunktivnosti" data-p="UGCD operatori" hidden>
  <header class="hd"><div class="eye">UGCD operatori <b>1 od 3</b></div>
  <h2>Sedamnaest UGCD operatora uređenih po konjunktivnosti</h2>
- <p class="lead">Globalna konjunktivnost je \(\alpha=2-3V\), gde je \(V\) zapremina ispod operatora na jediničnom kvadratu (Dujmović, 2025). Minimum ima \(\alpha=1\), maksimum \(\alpha=0\), a aritmetička sredina \(\alpha=1/2\).</p></header>
+ <p class="lead">Globalna konjunktivnost je \(\alpha=2-3V\), gde je \(V\) zapremina ispod operatora na jediničnom kvadratu. Minimum ima \(\alpha=1\), maksimum \(\alpha=0\), a aritmetička sredina \(\alpha=1/2\).</p></header>
  <div class="fig" style="min-height:190px"><svg id="scale" role="img" aria-label="Skala konjunktivnosti sa 17 operatora"></svg></div>
  <div class="card opcard" id="opD" aria-live="polite"></div>
 </section>
@@ -232,7 +232,7 @@ main{margin-left:var(--side);min-height:100vh;display:flex;flex-direction:column
 <section class="pg" id="drasticni" data-t="Drastični operatori" data-p="Ključni rezultati" hidden>
  <header class="hd"><div class="eye">Ključni rezultati <b>1 od 4</b></div>
  <h2>Standardni drastični proizvod pokazuje da t4 ne povlači t5</h2>
- <p class="lead">Dujmovićeva drastična konjunkcija \(CC=\lfloor xy\rfloor\) (Dujmović, 2025) i standardni drastični proizvod \(T_D\) (Klement, Mesiar i Pap, 2000) jednaki su nuli u unutrašnjosti kvadrata, a razlikuju se kada je jedan argument jednak jedan.</p></header>
+ <p class="lead">Dujmovićeva drastična konjunkcija \(CC=\lfloor xy\rfloor\) i standardni drastični proizvod \(T_D\) jednaki su nuli u unutrašnjosti kvadrata, a razlikuju se kada je jedan argument jednak jedan.</p></header>
  <div class="grid2">
   <div class="card">
    <div class="chips" id="dsw"><button data-d="cc" aria-pressed="true">CC = ⌊xy⌋</button><button data-d="td">standardni T_D</button></div>
@@ -262,7 +262,7 @@ main{margin-left:var(--side);min-height:100vh;display:flex;flex-direction:column
 <section class="pg" id="lhc" data-t="Niska hiperkonjunkcija" data-p="Ključni rezultati" hidden>
  <header class="hd"><div class="eye">Ključni rezultati <b>3 od 4</b></div>
  <h2>Niska hiperkonjunkcija nije asocijativna, ali daje nenegativne atome za proizvoljan broj atributa</h2>
- <p class="lead">\(H_\lambda=(1-\lambda)\min(x,y)+\lambda xy\), uz \(\alpha=1+\lambda/4\) (Dujmović, 2025). Kada se presek \(n\) atributa zadaje direktno, \(H^{(n)}_\lambda=(1-\lambda)\min_i x_i+\lambda\prod_i x_i\), svaki atom je konveksna kombinacija atoma minimuma i proizvoda.</p></header>
+ <p class="lead">\(H_\lambda=(1-\lambda)\min(x,y)+\lambda xy\), uz \(\alpha=1+\lambda/4\). Kada se presek \(n\) atributa zadaje direktno, \(H^{(n)}_\lambda=(1-\lambda)\min_i x_i+\lambda\prod_i x_i\), svaki atom je konveksna kombinacija atoma minimuma i proizvoda.</p></header>
  <div class="grid2">
   <div class="card">
    <div class="chips" id="mdl"><button data-m="lhc" aria-pressed="true">minimum i proizvod (LHC)</button><button data-m="pw">proizvod i Lukašijevičeva t-norma</button></div>
@@ -284,7 +284,7 @@ main{margin-left:var(--side);min-height:100vh;display:flex;flex-direction:column
 <section class="pg" id="pseudo" data-t="Pseudologička agregacija" data-p="Ključni rezultati" hidden>
  <header class="hd"><div class="eye">Ključni rezultati <b>4 od 4</b></div>
  <h2>Pseudologička agregacija tačno realizuje sedam UGCD operatora, pet uz asocijativni GP</h2>
- <p class="lead">Pseudologička funkcija je konveksna kombinacija generalizovanih Bulovih polinoma (Radojević, 2008). Za dva atributa svodi se na četiri ocene atoma.</p></header>
+ <p class="lead">Pseudologička funkcija je konveksna kombinacija generalizovanih Bulovih polinoma. Za dva atributa svodi se na četiri ocene atoma.</p></header>
  <p>\[G=\mu_{00}+(\mu_{10}-\mu_{00})x+(\mu_{01}-\mu_{00})y+\Delta q,\qquad \Delta=\mu_{11}-\mu_{10}-\mu_{01}+\mu_{00}\]</p>
  <div class="grid2">
   <div class="card">
@@ -320,7 +320,7 @@ main{margin-left:var(--side);min-height:100vh;display:flex;flex-direction:column
 <section class="pg" id="tnorme" data-t="Parametarske t-norme" data-p="T-norme i podaci" hidden>
  <header class="hd"><div class="eye">T-norme i podaci <b>1 od 2</b></div>
  <h2>Frankova t-norma je najbliža asocijativna aproksimacija niske hiperkonjunkcije</h2>
- <p class="lead">Osam parametarskih familija (Klement, Mesiar i Pap, 2000) upoređeno je sa linearnom osnovom na intervalima \(M\to\Pi\), \(\Pi\to W\) i \(W\to D\). Član familije bira se tako da ima istu konjunktivnost kao osnova, na 41 vrednosti parametra i \(10^6\) istih parova.</p></header>
+ <p class="lead">Osam parametarskih familija upoređeno je sa linearnom osnovom na intervalima \(M\to\Pi\), \(\Pi\to W\) i \(W\to D\). Član familije bira se tako da ima istu konjunktivnost kao osnova, na 41 vrednosti parametra i \(10^6\) istih parova.</p></header>
  <div class="tabs" role="tablist" id="ttabs"><button role="tab" aria-selected="true" data-t="t1">Frankova t-norma i LHC</button><button role="tab" aria-selected="false" data-t="t2">Tabela odstupanja</button><button role="tab" aria-selected="false" data-t="t3">Grafik δrel</button><button role="tab" aria-selected="false" data-t="t4">Udeo parova ispod W</button></div>
  <div class="tp" id="t1"><div class="grid2">
   <div class="card">
