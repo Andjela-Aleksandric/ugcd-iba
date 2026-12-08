@@ -120,11 +120,11 @@ main{margin-left:var(--side);min-height:100vh;display:flex;flex-direction:column
  <header class="hd">
   <div class="eye">Pregled</div>
   <h1>Operatori gradirane logike kao generalizovani proizvod u interpolativnoj Bulovoj algebri</h1>
-  <p class="lead">Ispituje se koji od 17 operatora uniformne gradirane konjunkcije i disjunkcije (UGCD) ispunjavaju uslove generalizovanog proizvoda (GP) u IBA, koji se mogu tačno predstaviti pseudologičkom agregacijom i koja parametarska t-norma najbolje aproksimira nisku hiperkonjunkciju.</p>
+  <p class="lead">Pregled prati jedno pitanje: koji operatori gradirane logike mogu da preuzmu ulogu generalizovanog proizvoda (GP) u IBA. Najpre se proverava svih 17 operatora uniformne gradirane konjunkcije i disjunkcije (UGCD), zatim se traži njihov tačan zapis kroz pseudologičku agregaciju, a na kraju se niska hiperkonjunkcija poredi sa parametarskim t-normama i proverava na podacima.</p>
  </header>
  <div class="three">
-  <div class="card lift"><h3>Istraživačko pitanje</h3><p>Koji UGCD operatori ispunjavaju pet uslova GP, i pod kojim uslovima se GP može izabrati iz gradirane logike?</p></div>
-  <div class="card lift"><h3>Pristup</h3><p>Dokaz ili kontraprimer za svaki operator i uslov, analiza pseudologičke agregacije, numeričko poređenje osam familija t-normi i test na skupu <i>Wine</i>.</p></div>
+  <div class="card lift"><h3>Istraživačko pitanje</h3><p>Koji UGCD operatori ispunjavaju svih pet uslova generalizovanog proizvoda i šta se dobija ako se jedan od uslova ublaži?</p></div>
+  <div class="card lift"><h3>Pristup</h3><p>Za svaki operator i svaki uslov dat je dokaz ili kontraprimer. Zatim slede analiza pseudologičke agregacije, numeričko poređenje osam familija t-normi i provera na skupu <i>Wine</i>.</p></div>
   <div class="card lift"><h3>Zaključak</h3><p>Svih pet uslova ispunjavaju samo minimum i proizvod. Niska hiperkonjunkcija je dopustiv GP na celom intervalu između njih ako se odustane od asocijativnosti.</p></div>
  </div>
  <div class="sec-t"><h3>Ključni rezultati</h3><span class="note">Izaberite rezultat za detalje</span></div>
@@ -136,30 +136,30 @@ main{margin-left:var(--side);min-height:100vh;display:flex;flex-direction:column
 <section class="pg" id="pitanje" data-t="Polazno pitanje" data-p="Uvod" hidden>
  <header class="hd"><div class="eye">Uvod <b>1 od 3</b></div>
  <h2>Može li operator gradirane logike da bude generalizovani proizvod?</h2>
- <p class="lead">U IBA se logički izraz najpre svodi na generalizovani Bulov polinom, a zatim se računa pomoću jedne operacije, generalizovanog proizvoda. Gradirana logika (GL) nudi kontinuum operatora uređenih po konjunktivnosti.</p></header>
+ <p class="lead">U IBA se računanje odvija u dva koraka. Logički izraz se prvo svodi na generalizovani Bulov polinom, a tek onda se u njega uvrštavaju vrednosti, za šta je dovoljna jedna operacija, generalizovani proizvod. Gradirana logika (GL) nudi čitav niz konjunkcija i disjunkcija različite strogosti. Zato se prirodno postavlja pitanje da li neka od njih može da preuzme ulogu generalizovanog proizvoda.</p></header>
  <style>.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 30px}.steps b.n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--deep);color:#fff;font-size:14px;margin-bottom:10px}.cond{display:grid;gap:8px}.cond button{display:grid;grid-template-columns:3em 1fr;text-align:left;gap:10px;align-items:center;padding:10px 12px}.cond button[aria-pressed=true]{border-color:var(--deep);background:var(--okbg)}@media(max-width:800px){.steps{grid-template-columns:minmax(0,1fr)}}</style>
  <div class="steps">
-  <div class="card lift"><b class="n">1</b><h3>Strukturni nivo</h3><p class="note" style="margin:0">Izraz se svodi na generalizovani Bulov polinom. Na ovom nivou važe svi zakoni Bulove algebre.</p></div>
-  <div class="card lift"><b class="n">2</b><h3>Vrednosni nivo</h3><p class="note" style="margin:0">Vrednosti atributa iz [0, 1] uvrštavaju se u polinom. Jedina potrebna operacija je GP \(\otimes\).</p></div>
-  <div class="card lift"><b class="n">3</b><h3>Kandidati iz GL</h3><p class="note" style="margin:0">UGCD familija obuhvata 17 operatora sa konjunktivnošću \(\alpha\) od −1 do 2.</p></div>
+  <div class="card lift"><b class="n">1</b><h3>Strukturni nivo</h3><p class="note" style="margin:0">Logički izraz se svodi na generalizovani Bulov polinom. Na ovom nivou važe svi zakoni Bulove algebre.</p></div>
+  <div class="card lift"><b class="n">2</b><h3>Vrednosni nivo</h3><p class="note" style="margin:0">U polinom se uvrštavaju vrednosti atributa iz intervala [0, 1]. Za to je dovoljna jedna operacija, generalizovani proizvod \(\otimes\).</p></div>
+  <div class="card lift"><b class="n">3</b><h3>Kandidati iz GL</h3><p class="note" style="margin:0">UGCD familija ima 17 operatora, od drastične disjunkcije do drastične konjunkcije, sa konjunktivnošću \(\alpha\) od −1 do 2.</p></div>
  </div>
  <div class="grid2">
-  <div><h3>Uslovi generalizovanog proizvoda</h3><p class="note">Izaberite uslov.</p><div class="cond" id="cond"></div></div>
+  <div><h3>Uslovi generalizovanog proizvoda</h3><p class="note">Kliknite na uslov da vidite šta znači i koji ga operatori ispunjavaju.</p><div class="cond" id="cond"></div></div>
   <div class="card soft" id="condD" aria-live="polite"></div>
  </div>
 </section>
 
 <section class="pg" id="atomi" data-t="Atomi" data-p="Uvod" hidden>
  <header class="hd"><div class="eye">Uvod <b>2 od 3</b></div>
- <h2>Atomi dele jedinični kvadrat na četiri mase čiji je zbir jedan</h2>
- <p class="lead">Za atribute A i B sa vrednostima \(x\) i \(y\) i presekom \(q=x\otimes y\), mase atoma su \(p_{11}=q\), \(p_{10}=x-q\), \(p_{01}=y-q\) i \(p_{00}=1-x-y+q\).</p></header>
+ <h2>Atomi dele jedinični kvadrat na četiri dela čiji je zbir jedan</h2>
+ <p class="lead">Peti uslov se najlakše razume preko atoma. Za dva atributa postoje četiri osnovne kombinacije: važe oba, važi samo prvi, važi samo drugi ili ne važi nijedan. Ako je presek \(q=x\otimes y\), njihove mase su \(p_{11}=q\), \(p_{10}=x-q\), \(p_{01}=y-q\) i \(p_{00}=1-x-y+q\).</p></header>
  <div class="grid2">
   <div class="card">
    <label for="mx">x = <b id="mxv"></b></label><input id="mx" type="range" min="0.05" max="0.95" step="0.01" value="0.6">
    <label for="my">y = <b id="myv"></b></label><input id="my" type="range" min="0.05" max="0.95" step="0.01" value="0.7">
    <label for="mq">presek q = <b id="mqv"></b></label><input id="mq" type="range" min="0" max="1" step="0.005" value="0.42">
    <div class="chips" id="mqc" style="margin-top:8px"><button data-k="W">Lukašijevičeva t-norma</button><button data-k="P">proizvod</button><button data-k="M">minimum</button></div>
-   <p class="note" style="margin-top:14px">Mase su nenegativne ako i samo ako je \(\max(0,x+y-1)\le q\le\min(x,y)\). Pomerite q izvan ovog intervala.</p>
+   <p class="note" style="margin-top:14px">Sve četiri mase su nenegativne samo kada je \(\max(0,x+y-1)\le q\le\min(x,y)\). Pomerite q izvan ovih granica i pogledajte koji deo kvadrata postaje negativan.</p>
   </div>
   <div>
    <svg id="mosaic" viewBox="0 0 400 400" style="width:100%;max-width:400px;display:block;margin:0 auto" role="img" aria-label="Mozaik četiri atoma"></svg>
@@ -170,14 +170,14 @@ main{margin-left:var(--side);min-height:100vh;display:flex;flex-direction:column
 
 <section class="pg" id="uslov" data-t="Uslov nenegativnosti" data-p="Uvod" hidden>
  <header class="hd"><div class="eye">Uvod <b>3 od 3</b></div>
- <h2>Uslov t5 svodi se na interval između Lukašijevičeve t-norme i minimuma</h2>
- <p class="lead">Četiri nejednakosti iz t5 ekvivalentne su jednoj dvostranoj nejednakosti.</p></header>
+ <h2>Peti uslov se svodi na pojas između Lukašijevičeve t-norme i minimuma</h2>
+ <p class="lead">Četiri nejednakosti za atome mogu se zapisati kao jedna. Presek mora da bude najmanje jednak Lukašijevičevoj t-normi, a najviše minimumu.</p></header>
  <p>\[W(x,y)=\max(0,\,x+y-1)\;\le\;x\otimes y\;\le\;\min(x,y)=M(x,y)\]</p>
  <div class="grid2">
   <div>
-   <p>Za \(y=1\) obe granice su jednake \(x\), pa t5 povlači t4. Obrnuto ne važi: standardni drastični proizvod ispunjava t4, a ne ispunjava t5.</p>
-   <p>Operator je dopustiv GP samo ako za svaki par vrednosti leži u osenčenom pojasu. Pošto je svaka t-norma manja ili jednaka minimumu, za t-norme se uslov svodi na \(T\ge W\).</p>
-   <p>Iz monotonosti integrala sledi da svaki binarno dopustiv GP ima konjunktivnost \(1\le\alpha\le 3/2\). Obrnuto ne važi, pa se dopustivost proverava tačkasto.</p>
+   <p>Kada je \(y=1\), obe granice su jednake \(x\), pa iz petog uslova sledi četvrti. Obrnuto ne važi. Standardni drastični proizvod ima neutralnu jedinicu, a ipak daje negativne atome.</p>
+   <p>Operator je zato dopustiv samo ako za svaki par vrednosti ostaje u osenčenom pojasu. Svaka t-norma je ispod minimuma, pa je kod t-normi dovoljno proveriti da nisu ispod \(W\).</p>
+   <p>Svaki dopustiv generalizovani proizvod ima konjunktivnost između 1 i 3/2. Obrnuto ne važi, pa sama konjunktivnost nije dovoljna i dopustivost se proverava za svaki par posebno.</p>
    <label for="uy">Presek grafika za y = <b id="uyv"></b></label><input id="uy" type="range" min="0" max="1" step="0.01" value="0.6">
   </div>
   <div class="fig"><svg id="band" role="img" aria-label="Dopustiv pojas između W i M"></svg></div>
@@ -188,7 +188,7 @@ main{margin-left:var(--side);min-height:100vh;display:flex;flex-direction:column
 <section class="pg" id="skala" data-t="Skala konjunktivnosti" data-p="UGCD operatori" hidden>
  <header class="hd"><div class="eye">UGCD operatori <b>1 od 3</b></div>
  <h2>Sedamnaest UGCD operatora uređenih po konjunktivnosti</h2>
- <p class="lead">Globalna konjunktivnost je \(\alpha=2-3V\), gde je \(V\) zapremina ispod operatora na jediničnom kvadratu. Minimum ima \(\alpha=1\), maksimum \(\alpha=0\), a aritmetička sredina \(\alpha=1/2\).</p></header>
+ <p class="lead">Sa ovim kriterijumom može se preći na same operatore. Konjunktivnost \(\alpha=2-3V\) zavisi od zapremine \(V\) ispod operatora: minimum ima \(\alpha=1\), maksimum \(\alpha=0\), a aritmetička sredina \(\alpha=1/2\). Kliknite na operator da vidite njegovu formulu i rezultat provere.</p></header>
  <div class="fig" style="min-height:190px"><svg id="scale" role="img" aria-label="Skala konjunktivnosti sa 17 operatora"></svg></div>
  <div class="card opcard" id="opD" aria-live="polite"></div>
 </section>
@@ -196,8 +196,8 @@ main{margin-left:var(--side);min-height:100vh;display:flex;flex-direction:column
 <style>.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}.steps3 .card{height:100%}.stp{display:flex;gap:10px;align-items:center;margin-bottom:10px}.stp b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--deep);color:#fff;font-size:14px;flex:none}.stp h3{margin:0;font-size:17px}#nl{width:100%;display:block;margin:6px 0 4px}@media(max-width:1100px){.steps3{grid-template-columns:minmax(0,1fr)}}</style>
 <section class="pg" id="lab" data-t="Provera dopustivosti" data-p="UGCD operatori" hidden>
  <header class="hd"><div class="eye">UGCD operatori <b>2 od 3</b></div>
- <h2>Provera dopustivosti: da li operator ostaje između W i M za svaki par vrednosti</h2>
- <p class="lead">Operator je dopustiv generalizovani proizvod samo ako za svaki par \((x,y)\) daje presek \(q\) u intervalu \([W,M]\). Provera se sprovodi u tri koraka: izbor operatora, izbor para i čitanje rezultata.</p></header>
+ <h2>Provera dopustivosti: ostaje li operator između W i M za svaki par vrednosti</h2>
+ <p class="lead">Svaki operator se proverava na isti način. Izabere se operator, zatim par vrednosti, i pogleda gde presek pada u odnosu na granice \(W\) i \(M\). Mapa u drugom koraku prikazuje isti test za sve parove odjednom.</p></header>
  <div class="steps3">
   <div class="card">
    <div class="stp"><b>1</b><h3>Izbor operatora</h3></div>
@@ -230,7 +230,7 @@ main{margin-left:var(--side);min-height:100vh;display:flex;flex-direction:column
 <section class="pg" id="rezultati" data-t="Rezultati provere" data-p="UGCD operatori" hidden>
  <header class="hd"><div class="eye">UGCD operatori <b>3 od 3</b></div>
  <h2>Komutativnost i monotonost važe za sve operatore, a t4 i t5 samo za 1 ≤ α ≤ 5/4</h2>
- <p class="lead">Za svaki operator i svaki uslov dat je dokaz ili kontraprimer. Standardni drastični proizvod \(T_D\), koji ne pripada UGCD familiji, prikazan je radi poređenja.</p></header>
+ <p class="lead">Kada se ovaj test i dokazi za ostale uslove sprovedu za svih 17 operatora, dobija se sledeća slika. Standardni drastični proizvod \(T_D\) nije deo UGCD familije, ali je dodat jer pokazuje važan granični slučaj.</p></header>
  <div class="chips" id="filt" style="margin-bottom:14px;justify-content:center"></div>
  <div class="scroll"><table id="t17"></table></div>
  <p class="note" style="margin-top:10px;text-align:center">Od 17 operatora t2 ispunjava šest, t4 i t5 po tri, a svih pet uslova samo C i CP.</p>
@@ -238,8 +238,8 @@ main{margin-left:var(--side);min-height:100vh;display:flex;flex-direction:column
 
 <section class="pg" id="drasticni" data-t="Drastični operatori" data-p="Ključni rezultati" hidden>
  <header class="hd"><div class="eye">Ključni rezultati <b>1 od 4</b></div>
- <h2>Standardni drastični proizvod pokazuje da t4 ne povlači t5</h2>
- <p class="lead">Dujmovićeva drastična konjunkcija \(CC=\lfloor xy\rfloor\) i standardni drastični proizvod \(T_D\) jednaki su nuli u unutrašnjosti kvadrata, a razlikuju se kada je jedan argument jednak jedan.</p></header>
+ <h2>Neutralna jedinica ne garantuje nenegativne atome</h2>
+ <p class="lead">Drastična konjunkcija iz gradirane logike, \(CC=\lfloor xy\rfloor\), i standardni drastični proizvod \(T_D\) daju nulu svuda u unutrašnjosti kvadrata. Razlikuju se samo na ivici, kada je jedan argument jednak jedan, i upravo ta razlika odlučuje o četvrtom uslovu.</p></header>
  <div class="grid2">
   <div class="card">
    <div class="chips" id="dsw"><button data-d="cc" aria-pressed="true">CC = ⌊xy⌋</button><button data-d="td">standardni T_D</button></div>
@@ -254,11 +254,11 @@ main{margin-left:var(--side);min-height:100vh;display:flex;flex-direction:column
 <section class="pg" id="neutralnost" data-t="Neutralnost jedinice" data-p="Ključni rezultati" hidden>
  <header class="hd"><div class="eye">Ključni rezultati <b>2 od 4</b></div>
  <h2>Odstupanje od neutralnosti jedinice jednako je deficitu jednog atoma</h2>
- <p class="lead">Na paru \((x,1)\) važi \(p_{00}=e\) i \(p_{10}=-e\), gde je \(e(x)=T(x,1)-x\). Svako odstupanje različito od nule daje negativan atom čiji je deficit tačno \(|e|\).</p></header>
+ <p class="lead">Prethodni primer otvara opštije pitanje: koliko je loše kada operator nema neutralnu jedinicu. Na paru \((x,1)\) važi \(p_{00}=e\) i \(p_{10}=-e\), gde je \(e(x)=T(x,1)-x\). Svako odstupanje od neutralnosti zato znači negativan atom, i to tačno za \(|e|\).</p></header>
  <div class="grid2">
   <div>
-   <p>Grafik prikazuje najveće odstupanje \(E(\alpha)=\sup_x|e(x)|\) duž cele skale. Vrednost je nula samo za \(1\le\alpha\le 5/4\). Za Dujmovićevu \(CC\) je \(E=1\), a za \(T_D\), koji ne pripada UGCD familiji, \(E=0\).</p>
-   <p>Za pozitivno homogene idempotentne konjunkcije (C, HC, TC, SC, A) prosečno odstupanje linearno opada sa konjunktivnošću:</p>
+   <p>Grafik prikazuje najveće odstupanje \(E(\alpha)=\sup_x|e(x)|\) za celu skalu. Ono je nula samo za \(1\le\alpha\le 5/4\). Drastična konjunkcija \(CC\) ima \(E=1\), dok \(T_D\), koji nije deo UGCD familije, ima \(E=0\).</p>
+   <p>Za idempotentne konjunkcije C, HC, TC, SC i A prosečno odstupanje ima zatvoren oblik i linearno opada sa konjunktivnošću:</p>
    <p>\[\bar e_\alpha=\int_0^1\big(T(x,1)-x\big)\,dx=\frac{1-\alpha}{2}\]</p>
    <div class="card soft" id="eTip" aria-live="polite">Pređite preko grafika za vrednost u tački.</div>
   </div>
@@ -269,7 +269,7 @@ main{margin-left:var(--side);min-height:100vh;display:flex;flex-direction:column
 <section class="pg" id="lhc" data-t="Niska hiperkonjunkcija" data-p="Ključni rezultati" hidden>
  <header class="hd"><div class="eye">Ključni rezultati <b>3 od 4</b></div>
  <h2>Niska hiperkonjunkcija nije asocijativna, ali daje nenegativne atome za proizvoljan broj atributa</h2>
- <p class="lead">\(H_\lambda=(1-\lambda)\min(x,y)+\lambda xy\), uz \(\alpha=1+\lambda/4\). Kada se presek \(n\) atributa zadaje direktno, \(H^{(n)}_\lambda=(1-\lambda)\min_i x_i+\lambda\prod_i x_i\), svaki atom je konveksna kombinacija atoma minimuma i proizvoda.</p></header>
+ <p class="lead">Između minimuma i proizvoda nalazi se niska hiperkonjunkcija \(H_\lambda=(1-\lambda)\min(x,y)+\lambda xy\), sa \(\alpha=1+\lambda/4\). Ona ispunjava sve uslove osim asocijativnosti. Problem se rešava tako što se presek više atributa ne računa dva po dva, već odjednom, \(H^{(n)}_\lambda=(1-\lambda)\min_i x_i+\lambda\prod_i x_i\). Tada je svaki atom mešavina atoma minimuma i proizvoda i ne može biti negativan.</p></header>
  <div class="grid2">
   <div class="card">
    <div class="chips" id="mdl"><button data-m="lhc" aria-pressed="true">minimum i proizvod (LHC)</button><button data-m="pw">proizvod i Lukašijevičeva t-norma</button></div>
@@ -283,7 +283,7 @@ main{margin-left:var(--side);min-height:100vh;display:flex;flex-direction:column
    <div class="note">Osam atoma za izabranu trojku</div>
    <div class="rows" id="atoms3"></div>
    <div class="verdict" id="v3"></div>
-   <p class="note" style="margin-top:12px">Analogna mešavina proizvoda i Lukašijevičeve t-norme dopustiva je za dva atributa, ali ne i za tri. U tački \((\tfrac12,\tfrac12,\tfrac12)\) prazan atom iznosi \((1-5\mu)/8\), a tačka \((1-\varepsilon,1-\varepsilon,\tfrac32\varepsilon)\), \(\varepsilon=\mu/4\), daje negativan atom za svako \(\mu>0\).</p>
+   <p class="note" style="margin-top:12px">Ista ideja ne prolazi između proizvoda i Lukašijevičeve t-norme. Za dva atributa mešavina je dopustiva, ali već za tri postoji negativan atom. U tački \((\tfrac12,\tfrac12,\tfrac12)\) prazan atom iznosi \((1-5\mu)/8\), a tačka \((1-\varepsilon,1-\varepsilon,\tfrac32\varepsilon)\), uz \(\varepsilon=\mu/4\), daje negativan atom za svako \(\mu>0\).</p>
   </div>
  </div>
 </section>
@@ -291,7 +291,7 @@ main{margin-left:var(--side);min-height:100vh;display:flex;flex-direction:column
 <section class="pg" id="pseudo" data-t="Pseudologička agregacija" data-p="Ključni rezultati" hidden>
  <header class="hd"><div class="eye">Ključni rezultati <b>4 od 4</b></div>
  <h2>Pseudologička agregacija tačno realizuje sedam UGCD operatora, pet uz asocijativni GP</h2>
- <p class="lead">Pseudologička funkcija je konveksna kombinacija generalizovanih Bulovih polinoma. Za dva atributa svodi se na četiri ocene atoma.</p></header>
+ <p class="lead">Drugi put do operatora gradirane logike u IBA ne traži novi generalizovani proizvod, već kombinuje postojeće. Pseudologička funkcija je konveksna kombinacija generalizovanih Bulovih polinoma, a za dva atributa zavisi samo od četiri ocene atoma.</p></header>
  <p>\[G=\mu_{00}+(\mu_{10}-\mu_{00})x+(\mu_{01}-\mu_{00})y+\Delta q,\qquad \Delta=\mu_{11}-\mu_{10}-\mu_{01}+\mu_{00}\]</p>
  <div class="grid2">
   <div class="card">
@@ -311,7 +311,7 @@ main{margin-left:var(--side);min-height:100vh;display:flex;flex-direction:column
     <div><div class="heat"><canvas id="dm" width="100" height="100" aria-label="Razlika prema ciljnom operatoru"></canvas></div><p class="note" style="text-align:center;margin:6px 0 0">\(|G-F|\), crvenom bojom gde je razlika veća od nule</p></div>
    </div>
    <div class="verdict" id="pv"></div>
-   <p class="note" style="margin-top:12px">Za svaki dopustiv presek važi \(q(x,1)=x\) i \(q(x,0)=0\), pa je \(G\) na svakoj ivici kvadrata linearna. Operator koji na ivici nije afin nema tačnu realizaciju.</p>
+   <p class="note" style="margin-top:12px">Za svaki dopustiv presek važi \(q(x,1)=x\) i \(q(x,0)=0\), pa je \(G\) na svakoj ivici kvadrata prava linija. Operator koji na ivici nije linearan zato ne može da se dobije na ovaj način.</p>
    <div class="scroll"><table>
     <tr><th>Operatori</th><th class="n">Broj</th><th>Konstrukcija ili prepreka</th></tr>
     <tr><td>C, CP, D, DP</td><td class="n">4</td><td>konjunkcija ili disjunkcija uz minimum, odnosno proizvod</td></tr>
@@ -326,14 +326,14 @@ main{margin-left:var(--side);min-height:100vh;display:flex;flex-direction:column
 <style>.tabs{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap;justify-content:center}.tabs button[aria-selected=true]{background:var(--deep);color:#fff;border-color:var(--deep)}.tp[hidden]{display:none}.tp{animation:fade .45s var(--ease)}.grp td{background:var(--soft);font-weight:600;color:var(--deep)}</style>
 <section class="pg" id="tnorme" data-t="Parametarske t-norme" data-p="T-norme i podaci" hidden>
  <header class="hd"><div class="eye">T-norme i podaci <b>1 od 2</b></div>
- <h2>Frankova t-norma je najbliža asocijativna aproksimacija niske hiperkonjunkcije</h2>
- <p class="lead">Osam parametarskih familija upoređeno je sa linearnom osnovom na intervalima \(M\to\Pi\), \(\Pi\to W\) i \(W\to D\). Član familije bira se tako da ima istu konjunktivnost kao osnova, na 41 vrednosti parametra i \(10^6\) istih parova.</p></header>
+ <h2>Frankova t-norma je asocijativna zamena najbliža niskoj hiperkonjunkciji</h2>
+ <p class="lead">Ako asocijativnost ipak mora da ostane, treba naći t-normu koja se najmanje razlikuje od niske hiperkonjunkcije. Poređeno je osam parametarskih familija na tri intervala: od minimuma do proizvoda, od proizvoda do Lukašijevičeve t-norme i od nje do drastičnog proizvoda. Za svaku od 41 tačke izabran je član familije sa istom konjunktivnošću, a razlika je merena na milion istih parova.</p></header>
  <div class="tabs" role="tablist" id="ttabs"><button role="tab" aria-selected="true" data-t="t1">Frankova t-norma i LHC</button><button role="tab" aria-selected="false" data-t="t2">Tabela odstupanja</button><button role="tab" aria-selected="false" data-t="t3">Grafik δrel</button><button role="tab" aria-selected="false" data-t="t4">Udeo parova ispod W</button></div>
  <div class="tp" id="t1"><div class="grid2">
   <div class="card">
    <label for="fl">λ = <b id="flv"></b> · α = <b id="fav"></b></label><input id="fl" type="range" min="0.025" max="0.975" step="0.025" value="0.5">
    <div class="scroll" style="margin-top:10px"><table id="ft"></table></div>
-   <p class="note" style="margin-top:8px">Vrednosti se računaju na mreži 80 × 80, pa neznatno odstupaju od vrednosti dobijenih na \(10^6\) slučajnih parova.</p>
+   <p class="note" style="margin-top:8px">Ovde se računa na mreži 80 × 80, pa se brojevi neznatno razlikuju od onih dobijenih na milion slučajnih parova.</p>
   </div>
   <div><p class="note">Presek grafika za \(y=0{,}6\): <b style="color:var(--ink)">LHC</b>, <b style="color:var(--bad)">Frankova t-norma</b>, isprekidano minimum i proizvod.</p><div class="fig"><svg id="fc" role="img" aria-label="Poređenje LHC i Frankove t-norme"></svg></div></div>
  </div></div>
@@ -347,109 +347,127 @@ main{margin-left:var(--side);min-height:100vh;display:flex;flex-direction:column
 
 <section class="pg" id="podaci" data-t="Procena parametra" data-p="T-norme i podaci" hidden>
  <header class="hd"><div class="eye">T-norme i podaci <b>2 od 2</b></div>
- <h2>Težina proizvoda u LHC određena je Spirmanovom korelacijom</h2>
- <p class="lead">Spirmanov koeficijent je afina funkcija integrala kopule, \(\rho_S=12\iint C-3\). Za mešavinu minimuma i proizvoda sledi \(\lambda=1-\rho_S\).</p></header>
+ <h2>Težina proizvoda u LHC može se odrediti iz Spirmanove korelacije</h2>
+ <p class="lead">Ostaje pitanje kako izabrati λ u praksi. Spirmanov koeficijent zavisi samo od integrala kopule, \(\rho_S=12\iint C-3\), pa za mešavinu minimuma i proizvoda direktno sledi \(\lambda=1-\rho_S\). Jača povezanost pomera model ka minimumu, a slabija ka proizvodu.</p></header>
  <p>\[\rho_S(H_\lambda)=12\Big(\frac{1-\lambda}{3}+\frac{\lambda}{4}\Big)-3=1-\lambda\]</p>
  <div class="grid2">
   <div>
    <p>Skup <i>Wine</i> sadrži 178 vina i 13 hemijskih merenja, odnosno 78 parova atributa. Stratifikovanom podelom prema sorti dobijena su 124 vina za procenu i 54 za proveru. Pragovi su kvartili iz uzorka za procenu.</p>
-   <p>Procena težine iz posmatranih preseka smanjuje MAE modela LHC sa 5,07 na 4,73 procentna poena, ali najmanji MAE ima proizvod. Za negativnu korelaciju, izvan opsega LHC, Frankova i Švajcer-Sklarova familija imaju manje greške od proizvoda.</p>
+   <p>Kada se λ proceni iz posmatranih preseka, greška LHC pada sa 5,07 na 4,73 procentna poena, ali je običan proizvod i dalje najtačniji po MAE. Kod parova sa negativnom korelacijom, gde LHC ne može da se primeni, Frankova i Švajcer-Sklarova familija greše manje od proizvoda.</p>
    <div class="chips" id="wsw"><button data-w="0" aria-pressed="true">nenegativna korelacija</button><button data-w="1">negativna korelacija</button></div>
-   <p class="note" style="margin-top:12px">Rezultati potiču iz jedne podele uzorka. Nulta korelacija u opštem slučaju ne dokazuje nezavisnost.</p>
+   <p class="note" style="margin-top:12px">Rezultat je dobijen na jednoj podeli uzorka. Nulta korelacija u opštem slučaju ne znači nezavisnost.</p>
   </div>
   <div class="card"><div class="note" id="wcap"></div><div class="rows" id="wbar" style="margin-top:8px"></div></div>
  </div>
 </section>
 
 <style>.fin3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0 0}@media(max-width:1000px){.fin3{grid-template-columns:minmax(0,1fr)}}.sc td{padding:6px 8px}.sc td:first-child{white-space:nowrap}.sc .bb{height:10px;border-radius:4px;background:var(--deep);transition:width .35s var(--ease)}.sc .bi{height:4px;border-radius:2px;background:#9fb3ab;margin-top:3px;transition:width .35s var(--ease)}.sc tr.on td{background:var(--okbg)}</style>
-<section class="pg" id="finansije" data-t="Dve hartije" data-p="Primena i pitanja" hidden>
- <header class="hd"><div class="eye">Primena i pitanja <b>1 od 3</b></div>
- <h2>Dve hartije: presek kao verovatnoća zajedničkog pada</h2>
- <p class="lead">Neka je A događaj da dnevni prinos prve hartije bude ispod svog kvantila \(q\), a B isti događaj za drugu. Tada je \(P(A)=P(B)=q\), a \(P(A\cap B)=q\otimes q\). Izbor generalizovanog proizvoda je izbor modela zavisnosti u donjem repu raspodele prinosa.</p></header>
+<section class="pg" id="finansije" data-t="Zajednički pad dve hartije" data-p="Primena u finansijama" hidden>
+ <header class="hd"><div class="eye">Primena u finansijama <b>1 od 4</b></div>
+ <h2>Dve hartije: verovatnoća da obe padnu istog dana</h2>
+ <p class="lead">Isti aparat ima jasno značenje u finansijama. Neka A znači da je dnevni prinos prve hartije ispod njenog kvantila \(q\), na primer među 5% najgorih dana, a B isto za drugu hartiju. Tada je \(P(A)=P(B)=q\), a verovatnoća da obe padnu istog dana je \(P(A\cap B)=q\otimes q\). Izbor generalizovanog proizvoda postaje izbor načina na koji se modeluju zajednički padovi.</p></header>
  <div class="grid2">
   <div class="card">
    <label for="rho">Spirmanova korelacija prinosa ρ = <b id="rhov"></b></label><input id="rho" type="range" min="0" max="1" step="0.05" value="0.6">
    <label for="qq">Kvantil pada q = <b id="qqv"></b></label><input id="qq" type="range" min="0.01" max="0.5" step="0.01" value="0.05">
-   <p class="note" style="margin-top:12px">LHC koristi \(\lambda=1-\rho\), a Frankova t-norma parametar sa istom Spirmanovom korelacijom. Oba modela zato imaju istu ukupnu zavisnost, a razlikuju se u repu. Prikaz ilustruje formule i nije procena na stvarnim prinosima.</p>
+   <p class="note" style="margin-top:12px">LHC dobija \(\lambda=1-\rho\), a Frankova t-norma parametar koji daje istu Spirmanovu korelaciju. Oba modela tako opisuju istu ukupnu povezanost hartija, ali predviđaju različito ponašanje u najgorim danima. Brojevi ilustruju formule i nisu procenjeni na stvarnim prinosima.</p>
   </div>
   <div><div class="note">Verovatnoća da obe hartije padnu, \(P(A\cap B)\)</div><div class="rows" id="fin"></div><div class="note" style="margin-top:12px">Verovatnoća da druga padne ako je prva pala, \(P(B\mid A)\)</div><div class="rows" id="fin2"></div></div>
  </div>
  <div class="grid2" style="margin-top:28px">
   <div>
-   <h3>Zavisnost u donjem repu</h3>
-   <p>Koeficijent zavisnosti u donjem repu meri verovatnoću zajedničkog pada kada pad postaje sve ekstremniji:</p>
+   <h3>Šta se dešava u najgorim danima</h3>
+   <p>Zavisnost u repu pokazuje koliko je verovatno da druga hartija padne kada padne prva, ako se posmatraju sve ekstremniji padovi:</p>
    <p>\[\lambda_L=\lim_{u\to 0}\frac{T(u,u)}{u}\]</p>
    <p>Za LHC je \(T(u,u)/u=(1-\lambda)+\lambda u\), pa je \(\lambda_L=1-\lambda=\rho_S\). Proizvod i Frankova t-norma imaju \(\lambda_L=0\), a minimum \(\lambda_L=1\).</p>
-   <p>Pri istoj Spirmanovoj korelaciji LHC predviđa da uslovna verovatnoća zajedničkog pada ostaje velika i za vrlo male kvantile, dok kod Frankove t-norme opada ka nuli. Za upravljanje rizikom to je bitna razlika, jer se krize upravo pojavljuju u repu.</p>
+   <p>Drugim rečima, uz istu korelaciju LHC predviđa da hartije i u najtežim danima padaju zajedno, dok prema Frankovoj t-normi ta veza slabi kako pad postaje veći. Za upravljanje rizikom razlika je suštinska, jer se gubici koji ugrožavaju portfolio dešavaju upravo u repu.</p>
   </div>
-  <div><p class="note">\(P(B\mid A)\) u zavisnosti od kvantila q: <b style="color:var(--deep)">LHC</b>, <b style="color:var(--bad)">Frankova t-norma</b>, isprekidano proizvod</p><div class="fig"><svg id="tail" role="img" aria-label="Uslovna verovatnoća zajedničkog pada u zavisnosti od kvantila"></svg></div></div>
+  <div><p class="note">\(P(B\mid A)\) za različite kvantile: <b style="color:var(--deep)">LHC</b>, <b style="color:var(--bad)">Frankova t-norma</b>, isprekidano proizvod</p><div class="fig"><svg id="tail" role="img" aria-label="Uslovna verovatnoća zajedničkog pada u zavisnosti od kvantila"></svg></div></div>
  </div>
 </section>
 
-<section class="pg" id="portfolio" data-t="Portfolio od tri hartije" data-p="Primena i pitanja" hidden>
- <header class="hd"><div class="eye">Primena i pitanja <b>2 od 3</b></div>
- <h2>Portfolio od tri hartije: atomi IBA kao scenariji pada</h2>
- <p class="lead">Za tri hartije osam atoma odgovara osam scenarija u kojima svaka hartija pada ili ne pada. Presek se zadaje direktno, \(H^{(3)}_\lambda=(1-\lambda)\min_i q_i+\lambda\prod_i q_i\), pa su verovatnoće scenarija nenegativne i sabiraju se u jedan.</p></header>
+<section class="pg" id="portfolio" data-t="Portfolio od tri hartije" data-p="Primena u finansijama" hidden>
+ <header class="hd"><div class="eye">Primena u finansijama <b>2 od 4</b></div>
+ <h2>Portfolio od tri hartije: atomi kao scenariji pada</h2>
+ <p class="lead">Sa tri hartije postoji osam mogućih ishoda jednog dana, od toga da nijedna ne padne do toga da padnu sve tri. U IBA to je upravo osam atoma. Presek se zadaje odjednom, \(H^{(3)}_\lambda=(1-\lambda)\min_i q_i+\lambda\prod_i q_i\), pa su verovatnoće svih scenarija nenegativne i u zbiru daju jedan.</p></header>
  <div class="grid2">
   <div class="card">
-   <label for="p1">P(pad hartije A) = <b id="p1v"></b></label><input id="p1" type="range" min="0.01" max="0.3" step="0.01" value="0.05">
-   <label for="p2">P(pad hartije B) = <b id="p2v"></b></label><input id="p2" type="range" min="0.01" max="0.3" step="0.01" value="0.05">
-   <label for="p3">P(pad hartije C) = <b id="p3v"></b></label><input id="p3" type="range" min="0.01" max="0.3" step="0.01" value="0.05">
-   <label for="pr">Spirmanova korelacija ρ = <b id="prv"></b> · λ = 1 − ρ</label><input id="pr" type="range" min="0" max="1" step="0.05" value="0.6">
-   <label for="rule">Logičko pravilo rizika</label>
-   <select id="rule"><option value="all">sve tri hartije padaju</option><option value="two">padaju bar dve hartije</option><option value="aonly">pada A, a B i C ne padaju</option><option value="abc">pada A i (B ili C)</option><option value="any">pada bar jedna hartija</option></select>
+   <label for="p1">Verovatnoća pada hartije A = <b id="p1v"></b></label><input id="p1" type="range" min="0.01" max="0.3" step="0.01" value="0.05">
+   <label for="p2">Verovatnoća pada hartije B = <b id="p2v"></b></label><input id="p2" type="range" min="0.01" max="0.3" step="0.01" value="0.05">
+   <label for="p3">Verovatnoća pada hartije C = <b id="p3v"></b></label><input id="p3" type="range" min="0.01" max="0.3" step="0.01" value="0.05">
+   <label for="pr">Spirmanova korelacija ρ = <b id="prv"></b>, odnosno λ = 1 − ρ</label><input id="pr" type="range" min="0" max="1" step="0.05" value="0.6">
+   <label for="rule">Pravilo rizika</label>
+   <select id="rule"><option value="all">sve tri hartije padaju</option><option value="two">padaju bar dve hartije</option><option value="aonly">pada A, a B i C ne padaju</option><option value="abc">pada A i bar jedna od B i C</option><option value="any">pada bar jedna hartija</option></select>
    <div class="verdict ok" id="rres" style="font-weight:500"></div>
   </div>
   <div>
    <div class="scroll"><table class="sc" id="scen"></table></div>
-   <p class="note" style="margin-top:6px">Tamna traka: LHC. Svetla traka: nezavisnost (proizvod). Označeni su scenariji koji ulaze u izabrano pravilo.</p>
+   <p class="note" style="margin-top:6px">Tamna traka je LHC, svetla nezavisnost. Zelenom bojom su označeni scenariji koje obuhvata izabrano pravilo.</p>
   </div>
  </div>
  <div class="fin3">
-  <div class="card soft"><h3>Strukturni nivo</h3><p class="note" style="margin:0">Pravilo se zapisuje kao logički izraz nad događajima A, B i C i svodi na zbir atoma. Na primer, A ∧ (B ∨ C) obuhvata scenarije ABC, AB¬C i A¬BC.</p></div>
-  <div class="card soft"><h3>Vrednosni nivo</h3><p class="note" style="margin:0">Verovatnoće pada uvrštavaju se u atome. Generalizovani proizvod određuje zavisnost, pa isto pravilo daje različite verovatnoće uz LHC i uz nezavisnost.</p></div>
-  <div class="card soft"><h3>Tumačenje</h3><p class="note" style="margin:0">Odnos verovatnoća uz LHC i uz nezavisnost pokazuje koliko se rizik potcenjuje kada se zavisnost u repu zanemari.</p></div>
+  <div class="card soft lift"><h3>Strukturni nivo</h3><p class="note" style="margin:0">Pravilo rizika zapisuje se kao logički izraz, na primer A ∧ (B ∨ C), i svodi na zbir atoma ABC, AB¬C i A¬BC. Ovaj korak ne zavisi od brojeva.</p></div>
+  <div class="card soft lift"><h3>Vrednosni nivo</h3><p class="note" style="margin:0">Tek tada se uvrštavaju verovatnoće pada. Generalizovani proizvod nosi pretpostavku o zavisnosti, pa isto pravilo daje drugačiji rezultat uz LHC i uz nezavisnost.</p></div>
+  <div class="card soft lift"><h3>Tumačenje</h3><p class="note" style="margin:0">Količnik ta dva rezultata pokazuje koliko bi rizik bio potcenjen kada bi se hartije posmatrale kao nezavisne.</p></div>
  </div>
 </section>
 
-<section class="pg" id="plan" data-t="Plan empirijske provere" data-p="Primena i pitanja" hidden>
- <header class="hd"><div class="eye">Primena i pitanja <b>3 od 3</b></div>
- <h2>Plan empirijske provere na finansijskim podacima</h2>
- <p class="lead">Postupak primenjen na skupu <i>Wine</i> može se preneti na prinose hartija, uz kvantile pada umesto kvartila.</p></header>
- <style>.plan{counter-reset:p;display:grid;gap:10px;max-width:880px;margin:0 auto 30px;padding:0;list-style:none}.plan li{counter-increment:p;display:grid;grid-template-columns:2.4em 1fr;gap:12px;align-items:start;padding:14px 16px;border:1px solid var(--line);border-radius:12px;transition:background .25s,transform .25s var(--ease)}.plan li:hover{background:var(--soft);transform:translateX(4px)}.plan li::before{content:counter(p);display:grid;place-items:center;width:2.2em;height:2.2em;border-radius:50%;background:var(--okbg);color:var(--deep);font-weight:700}.plan b{display:block;margin-bottom:2px}</style>
+<section class="pg" id="plan" data-t="Plan provere na podacima" data-p="Primena u finansijama" hidden>
+ <header class="hd"><div class="eye">Primena u finansijama <b>3 od 4</b></div>
+ <h2>Plan provere na finansijskim podacima</h2>
+ <p class="lead">Postupak sa skupa <i>Wine</i> može se gotovo bez izmena preneti na prinose hartija. Umesto kvartila koriste se kvantili pada, a umesto vina dani trgovanja.</p></header>
+ <style>.plan{counter-reset:p;display:grid;gap:10px;max-width:880px;margin:0 auto;padding:0;list-style:none}.plan li{counter-increment:p;display:grid;grid-template-columns:2.4em 1fr;gap:12px;align-items:start;padding:14px 16px;border:1px solid var(--line);border-radius:12px;transition:background .25s,transform .25s var(--ease)}.plan li:hover{background:var(--soft);transform:translateX(4px)}.plan li::before{content:counter(p);display:grid;place-items:center;width:2.2em;height:2.2em;border-radius:50%;background:var(--okbg);color:var(--deep);font-weight:700}.plan b{display:block;margin-bottom:2px}</style>
  <ol class="plan">
-  <li><div><b>Podaci</b>Dnevni prinosi većeg broja hartija ili indeksa za period koji obuhvata mirne i krizne faze tržišta, podeljeni na period za procenu i period za proveru.</div></li>
-  <li><div><b>Događaji pada</b>Za svaku hartiju prag je kvantil prinosa iz perioda za procenu, na primer 5% ili 1%. Događaj pada je prinos ispod praga.</div></li>
-  <li><div><b>Procena parametra</b>Za svaki par Spirmanova korelacija daje \(\lambda=1-\rho_S\). Alternativno, λ se bira tako da minimizuje grešku posmatranih učestalosti zajedničkog pada.</div></li>
-  <li><div><b>Provera</b>Predviđene verovatnoće zajedničkog pada porede se sa učestalostima u periodu za proveru, po MAE i RMSE, za LHC, Frankovu, Švajcer-Sklarovu t-normu i proizvod.</div></li>
-  <li><div><b>Više hartija</b>Za tri i više hartija proverava se nenegativnost atoma i tačnost verovatnoća scenarija, uključujući pravila kao što je „padaju bar dve hartije“.</div></li>
-  <li><div><b>Režimi tržišta</b>Parametar se procenjuje odvojeno za mirne i krizne periode, kako bi se utvrdilo da li zavisnost u repu raste u krizi.</div></li>
+  <li><div><b>Podaci</b>Dnevni prinosi većeg broja hartija ili indeksa za period koji obuhvata i mirne i krizne godine. Podaci se dele na period za procenu i period za proveru.</div></li>
+  <li><div><b>Dani pada</b>Za svaku hartiju prag je kvantil prinosa iz perioda za procenu, na primer 5% ili 1%. Dan se računa kao dan pada ako je prinos ispod praga.</div></li>
+  <li><div><b>Procena parametra</b>Za svaki par λ se dobija iz Spirmanove korelacije kao \(\lambda=1-\rho_S\), ili se bira tako da što bolje pogodi stvarnu učestalost zajedničkih padova.</div></li>
+  <li><div><b>Provera</b>U periodu za proveru predviđene verovatnoće porede se sa stvarnim učestalostima, po MAE i RMSE, za LHC, Frankovu i Švajcer-Sklarovu t-normu i proizvod.</div></li>
+  <li><div><b>Više hartija</b>Za tri i više hartija proverava se da li su verovatnoće scenarija nenegativne i tačne, uključujući pravila kao što je „padaju bar dve hartije“.</div></li>
+  <li><div><b>Mirni i krizni periodi</b>λ se procenjuje posebno za mirne i krizne periode, da bi se videlo da li zajednički padovi postaju češći u krizi.</div></li>
  </ol>
- <h3 style="text-align:center">Predloženi pravci</h3>
+</section>
+
+<section class="pg" id="disertacija" data-t="Pravac doktorske disertacije" data-p="Primena u finansijama" hidden>
+ <header class="hd"><div class="eye">Primena u finansijama <b>4 od 4</b></div>
+ <h2>Od preseka dve hartije do odluke o celom portfoliju</h2>
+ <p class="lead">Ovi rezultati su polazna tačka za doktorsku disertaciju. Ideja je sistem za personalizovano upravljanje portfolijom koji zavisnost između hartija opisuje kroz IBA, zahteve investitora kroz gradiranu logiku, a parametre ne bira prema tačnosti preseka, već prema kvalitetu same investicione odluke.</p></header>
+ <style>.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 30px;position:relative}.pipe .card{position:relative;padding:16px 14px}.pipe .card:not(:last-child)::after{content:"→";position:absolute;right:-14px;top:50%;transform:translateY(-50%);color:var(--mid);font-size:18px;z-index:2}.pipe b.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--deep);color:#fff;font-size:13px;margin-bottom:8px}.pipe h3{font-size:16px;margin-bottom:6px}.pipe p{font-size:14px;color:var(--mute);margin:0}.gain{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 30px}.gain div{border-left:3px solid var(--lime);padding:6px 0 6px 14px;transition:border-color .25s,background .25s}.gain div:hover{border-color:var(--deep);background:var(--soft)}@media(max-width:1100px){.pipe{grid-template-columns:minmax(0,1fr)}.pipe .card:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-16px;transform:none}.gain{grid-template-columns:minmax(0,1fr)}}</style>
+ <div class="pipe">
+  <div class="card lift"><b class="n">1</b><h3>Podaci i dokumenti</h3><p>Prinosi većeg broja hartija, uz izveštaje i vesti koje sistem pretražuje i koristi kao dodatne informacije i za obrazloženje preporuke (RAG).</p></div>
+  <div class="card lift"><b class="n">2</b><h3>Zavisnost kroz IBA</h3><p>Scenariji pada su atomi, a presek je LHC ili Frankova t-norma, sa parametrom koji se procenjuje za svaki par hartija.</p></div>
+  <div class="card lift"><b class="n">3</b><h3>Zahtevi investitora</h3><p>Gradirana logika objedinjuje prinos, rizik, likvidnost i troškove, sa konjunktivnošću koja odgovara profilu investitora.</p></div>
+  <div class="card lift"><b class="n">4</b><h3>Učenje prema odluci</h3><p>Parametri se biraju tako da daju najbolju odluku o portfoliju posle troškova transakcija, a ne najmanju grešku preseka.</p></div>
+  <div class="card lift"><b class="n">5</b><h3>Stabilnost u krizi</h3><p>ANFIS prilagođava parametre stanju tržišta, tako da preporuke ostanu pouzdane i u kriznim periodima.</p></div>
+ </div>
+ <div class="sec-t"><h3>Šta je novo u odnosu na dosadašnji rad</h3></div>
+ <div class="gain">
+  <div><b>Ceo portfolio, a ne par hartija.</b> Presek se zadaje za veći broj instrumenata, uz proveru da su verovatnoće svih scenarija nenegativne.</div>
+  <div><b>Parametar prema kvalitetu odluke.</b> λ se uči na osnovu ishoda odluke, na primer da li je bolje zadržati ili rebalansirati portfolio, i poredi se sa parametrom dobijenim iz korelacije.</div>
+  <div><b>Postojeći podaci, bez anketa.</b> Profil investitora zadaje se kroz zahteve i konjunktivnost u gradiranoj logici, bez novog prikupljanja podataka od ispitanika.</div>
+  <div><b>Objašnjiva preporuka.</b> Svaka preporuka može da se vrati na logičko pravilo, scenarije pada i dokumente na koje se oslanja.</div>
+ </div>
+ <h3 style="text-align:center">Prva istraživačka pitanja</h3>
  <style>.acc{max-width:880px;margin:0 auto}.acc details{border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:0 16px;transition:background .25s,border-color .25s}.acc details:hover{border-color:#c9d8cf}.acc details[open]{background:var(--soft)}.acc summary{cursor:pointer;font-weight:600;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:10px}.acc summary::-webkit-details-marker{display:none}.acc summary::after{content:"+";font-size:20px;line-height:1;transition:transform .25s}.acc details[open] summary::after{transform:rotate(45deg)}.acc p{padding-bottom:6px;animation:fade .35s}</style>
  <div class="acc">
-  <details open><summary>Procena λ prema kvalitetu odluke</summary><p>Parametar se bira prema ishodu odluke u portfoliju, na primer zadržavanja ili rebalansiranja neto od transakcionih troškova, i poredi se sa procenom iz korelacije.</p></details>
-  <details><summary>Različite težine po parovima hartija</summary><p>Svaki par hartija dobija sopstvenu težinu λᵢⱼ. Potrebno je utvrditi kada je takva kombinacija dopustiva za tri i više hartija, jer direktno zadat n-arni presek koristi jednu težinu.</p></details>
-  <details><summary>Dvostepeni model izbora investicija</summary><p>IBA računa logičke uslove nad atributima instrumenata (rizik, likvidnost, troškovi), a gradirana logika agregira stepen ispunjenosti zahteva investitora sa izabranom konjunktivnošću.</p></details>
-  <details><summary>Negativna zavisnost</summary><p>Parovi kao što su zlato ili obveznice prema akcijama izlaze iz opsega LHC. Na tom području Frankova i Švajcer-Sklarova familija daju manje greške, pa interval \(\Pi\to W\) dobija praktičan značaj.</p></details>
+  <details open><summary>Da li parametar naučen prema odluci daje bolji portfolio?</summary><p>Prvo poređenje je jednostavno: λ dobijen iz korelacije i λ naučen prema ishodu odluke, na istim podacima i uz iste troškove transakcija.</p></details>
+  <details><summary>Kako spojiti različite parametre po parovima hartija?</summary><p>Svaki par hartija ima svoju povezanost, a direktno zadat presek za više hartija koristi jednu težinu. Treba utvrditi kada je kombinacija različitih težina i dalje dopustiva.</p></details>
+  <details><summary>Šta raditi sa hartijama koje se kreću suprotno?</summary><p>Zlato ili obveznice često rastu kada akcije padaju. Takvi parovi su izvan dometa LHC, pa tu prednost imaju Frankova i Švajcer-Sklarova familija, što daje praktičan smisao intervalu od proizvoda do Lukašijevičeve t-norme.</p></details>
+  <details><summary>Koliko se preporuke menjaju sa stanjem tržišta?</summary><p>Ako zajednički padovi postaju češći u krizi, parametri moraju da prate stanje tržišta. To je uloga ANFIS dela modela.</p></details>
  </div>
+ <p class="note" style="text-align:center;margin-top:16px">Pravac je u fazi planiranja.</p>
 </section>
 
 <section class="pg" id="dalje" data-t="Otvorena pitanja" data-p="Otvorena pitanja" hidden>
  <header class="hd"><div class="eye">Otvorena pitanja</div>
  <h2>Otvorena pitanja</h2>
- <p class="lead">Pitanja za dalji rad.</p></header>
+ <p class="lead">Za zajednički rad posebno su važna sledeća pitanja.</p></header>
  <style>.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:14px;margin:0 0 26px}.qs .card{border-top:4px solid var(--deep)}.qs .card:nth-child(2n){border-top-color:var(--mid)}.qs .card:nth-child(3n){border-top-color:#9fcf5a}.qs p{margin:0}</style>
  <div class="qs">
   <div class="card lift"><h3>Asocijativnost</h3><p>Da li je odustajanje od asocijativnosti na vrednosnom nivou prihvatljivo u IBA ako se presek više atributa zadaje direktno?</p></div>
   <div class="card lift"><h3>Različite težine po parovima</h3><p>Pod kojim uslovima su atomi nenegativni ako svaki par atributa ima sopstvenu težinu λᵢⱼ?</p></div>
-  <div class="card lift"><h3>Asocijativna aproksimacija</h3><p>Da li je Frankova t-norma najbolja asocijativna aproksimacija LHC, i prema kojoj meri odstupanja?</p></div>
-  <div class="card lift"><h3>Pragovi gradirane logike</h3><p>Mogu li se pragovi GL, na primer \(\alpha=3/4\), preneti u IBA putem pseudologičke agregacije?</p></div>
-  <div class="card lift"><h3>Primena</h3><p>Koja primena u finansijama je najpogodnija kao prvi primer?</p></div>
- </div>
- <div class="card soft">
-  <h3>Literatura</h3>
-  <p class="note" style="margin:0;line-height:1.8">Dujmović, J. (2025). <i>Graded Logic: Modeling Human Commonsense Reasoning in Decision-Making and AI</i>. Springer.<br>Grabisch, M., Marichal, J.-L., Mesiar, R. i Pap, E. (2009). <i>Aggregation functions</i>. Cambridge University Press.<br>Klement, E. P., Mesiar, R. i Pap, E. (2000). <i>Triangular norms</i>. Kluwer Academic Publishers.<br>Milošević, P. (2017). <i>IFS-IBA pristup: interpolativna Bulova algebra u teoriji intuicionističkih fazi skupova</i> (doktorska disertacija). Univerzitet u Beogradu, Fakultet organizacionih nauka.<br>Radojević, D. (2008). Logical aggregation based on interpolative Boolean algebra. <i>Mathware &amp; Soft Computing, 15</i>(1), 125–141.</p>
+  <div class="card lift"><h3>Asocijativna zamena</h3><p>Da li je Frankova t-norma najbolja asocijativna zamena za LHC i prema kojoj meri to treba oceniti?</p></div>
+  <div class="card lift"><h3>Pragovi gradirane logike</h3><p>Mogu li se pragovi gradirane logike, na primer \(\alpha=3/4\), preneti u IBA kroz pseudologičku agregaciju?</p></div>
+  <div class="card lift"><h3>Primena</h3><p>Da li je zajednički pad hartija dobar prvi primer primene u finansijama, ili postoji pogodniji?</p></div>
  </div>
 </section>
 
@@ -506,9 +524,9 @@ function heat(cv,f,mark){const c=cv.getContext('2d'),N=cv.width,img=c.createImag
 const secs=[...document.querySelectorAll('.pg')];
 const parts=[];secs.forEach(s=>{let p=parts.find(q=>q.n===s.dataset.p);if(!p)parts.push(p={n:s.dataset.p,s:[]});p.s.push(s)});
 $('toc').innerHTML=parts.map(p=>`<div class="part">${p.n}</div>`+p.s.map(s=>`<a href="#${s.id}" data-id="${s.id}">${s.dataset.t}</a>`).join('')).join('');
-const DESC={Uvod:'IBA, atomi i uslov nenegativnosti','UGCD operatori':'Skala konjunktivnosti, provera dopustivosti i rezultati','Ključni rezultati':'Drastični operatori, neutralnost jedinice, LHC, pseudologička agregacija','T-norme i podaci':'Parametarske familije i procena parametra na skupu Wine','Primena i pitanja':'Dve hartije, portfolio od tri hartije i plan empirijske provere','Otvorena pitanja':'Pitanja za dalji rad i literatura'};
+const DESC={Uvod:'IBA, atomi i uslov nenegativnosti','UGCD operatori':'Skala konjunktivnosti, provera dopustivosti i rezultati','Ključni rezultati':'Drastični operatori, neutralnost jedinice, LHC, pseudologička agregacija','T-norme i podaci':'Parametarske familije i procena parametra na skupu Wine','Primena u finansijama':'Zajednički padovi hartija, portfolio od tri hartije, plan provere i pravac disertacije','Otvorena pitanja':'Pitanja za zajednički rad'};
 $('map').innerHTML=parts.slice(1).map(p=>`<button data-go="${p.s[0].id}"><b>${p.n}</b><span>${DESC[p.n]}</span><i>${p.s.length} ${p.s.length===1||p.s.length>4?'sekcija':'sekcije'} →</i></button>`).join('');
-const RES=[['2 / 17','Svih pet uslova GP ispunjavaju samo minimum (C) i proizvod (CP).','rezultati'],['1 ≤ α ≤ 5/4','Među UGCD operatorima nenegativne atome daju samo C, LHC i CP.','lab'],['t4 ⇏ t5','Standardni drastični proizvod ispunjava t1 do t4, a ne ispunjava t5.','drasticni'],['|e| = deficit','Odstupanje od neutralnosti jedinice jednako je deficitu jednog atoma.','neutralnost'],['LHC, n ≥ 2','LHC nije asocijativna, ali direktno zadat n-arni presek daje nenegativne atome.','lhc'],['7 / 17','Tačnu pseudologičku realizaciju ima sedam operatora, pet uz asocijativni GP.','pseudo'],['2,12%','Frankova t-norma ima najmanje prosečno odstupanje od LHC na intervalu M → Π.','tnorme'],['λ = 1 − ρ','Težina proizvoda u LHC određena je Spirmanovom korelacijom.','podaci']];
+const RES=[['2 / 17','Svih pet uslova GP ispunjavaju samo minimum (C) i proizvod (CP).','rezultati'],['1 ≤ α ≤ 5/4','Među UGCD operatorima samo C, LHC i CP daju nenegativne atome.','lab'],['t4 ⇏ t5','Standardni drastični proizvod ima neutralnu jedinicu, a ipak daje negativne atome.','drasticni'],['|e| = deficit','Odstupanje od neutralnosti jedinice jednako je deficitu jednog atoma.','neutralnost'],['LHC, n ≥ 2','LHC nije asocijativna, ali presek zadat odjednom daje nenegativne atome za bilo koji broj atributa.','lhc'],['7 / 17','Tačnu pseudologičku realizaciju ima sedam operatora, pet uz asocijativni GP.','pseudo'],['2,12%','Frankova t-norma je asocijativna zamena najbliža LHC na intervalu od minimuma do proizvoda.','tnorme'],['λ = 1 − ρ','Težina proizvoda u LHC može se odrediti iz Spirmanove korelacije.','podaci']];
 $('res').innerHTML=RES.map((r,i)=>`<button data-go="${r[2]}"><span class="k">${i+1}</span><span class="f">${r[0]}</span><span class="s">${r[1]}</span><span class="g" aria-hidden="true">→</span></button>`).join('');
 const seen=new Set();let cur=-1;
 function go(id){const i=Math.max(0,secs.findIndex(s=>s.id===id));if(i===cur)return;cur=i;const s=secs[i];
